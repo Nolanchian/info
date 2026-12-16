@@ -140,6 +140,13 @@
       "repo": "https://github.com/Nolanchian/stat-framework"
     },
     {
+      "title": "GIS 期末複習",
+      "image": "assets/tools/gis-final-review.jpg",
+      "text": "地理資訊系統 W1–W10 與期中逐題解：以作業為主軸，ArcGIS Pro 操作一步步點的模擬、空間內插與空間統計互動圖、選擇題測驗。",
+      "url": "gis-final-review/",
+      "repo": "https://github.com/Nolanchian/info/tree/main/gis-final-review"
+    },
+    {
       "title": "排課試算",
       "image": "assets/tools/planner.jpg",
       "text": "依畢業學分缺口，從候選課程自動排出不衝堂的課表方案；也能以最佳方案為基礎自由增減課程。",
