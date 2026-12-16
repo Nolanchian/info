@@ -505,7 +505,7 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 <dl class="term">
 <dt>\(\bar D_O\)</dt><dd>Observed Mean Distance：每個點到最近另一點的實際平均距離</dd>
 <dt>\(\bar D_E\)</dt><dd>Expected Mean Distance：同樣點數隨機撒在面積 A 裡時的理論平均距離</dd>
-<dt>\(A\)</dt><dd>研究區面積，預設是包住所有點的最小矩形，也可以自己指定</dd>
+<dt>\(A\)</dt><dd>研究區面積，預設是包住所有點、面積最小的外接矩形（可以斜放，不一定是正南北向），也可以自己指定。用你 TA07 的報告反推，飲料店的 A ≈ 227 km²</dd>
 <dt>ANN</dt><dd>&lt; 1 群聚、≈ 1 隨機、&gt; 1 分散</dd>
 </dl>
 <p>講義提醒：<b>ANN 的顯著性非常受研究區面積影響</b>。原因直接看公式：A 變大，期望距離 \(\bar D_E\) 變大，同一批點的比值就變小，看起來更群聚。所以比較兩組資料時，面積要設一樣。</p>
@@ -1339,7 +1339,7 @@ out:{name:'…_DirectionalDistribution',cols:['CenterX','CenterY','XStdDist','YS
 ['Input Feature Class','TrafficAccident_11201','dd','','req'],['Output Feature Class','TrafficAccident_11201_CentralFeature','tx','','req'],['Distance Method','Euclidean','sel','Euclidean 直線、Manhattan 棋盤（沿街道）。'],['Weight Field','','dd',''],['Self Potential Weight Field','','dd',''],['Case Field','','dd','']],
 out:'輸出原始資料中的一筆（或每組一筆），保留原欄位。',my:['w7td_central']},
 {id:'ann',w:'W7',n:'Average Nearest Neighbor',where:'搜尋 Average Nearest Neighbor（Spatial Statistics → Analyzing Patterns）',p:[
-['Input Feature Class','飲料點POI_XYTableToPoint_Clip','dd','','req'],['Distance Method','Euclidean','sel',''],['Generate Report','✓','chk','勾選才會產生 HTML 報告（常態分布圖那張）。'],['Area','','num','研究區面積，空白用最小外包矩形。比較兩組資料時要填一樣的值。']],
+['Input Feature Class','飲料點POI_XYTableToPoint_Clip','dd','','req'],['Distance Method','Euclidean','sel',''],['Generate Report','✓','chk','勾選才會產生 HTML 報告（常態分布圖那張）。'],['Area','','num','研究區面積，空白就用面積最小的外接矩形（可斜放）。比較兩組資料時要填一樣的值。']],
 out:'不產生圖層。結果在 <b>View Details → Messages</b>：Observed Mean Distance、Expected Mean Distance、Nearest Neighbor Ratio、z-score、p-value；報告路徑在最後一行。',my:['w7_ann_msg','w7_ann_report','w7td_ann0'],err:['td07 事故資料 Observed = 0：同一事故多列重複座標。']},
 {id:'gg',w:'W7',n:'High/Low Clustering (Getis-Ord General G)',where:'搜尋 High/Low Clustering',p:[
 ['Input Feature Class','Taipei_Village_SpatialJoin','dd','','req'],['Input Field','Join_Count','dd','正數的計次欄位。','req'],['Generate Report','✓','chk',''],['Conceptualization of Spatial Relationships','Inverse distance','sel','預設 Inverse distance。'],['Distance Method','Euclidean','sel',''],['Standardization','Row','sel','面資料建議 Row。'],['Distance Band or Threshold Distance','','num','空白時 ArcGIS 自動算一個「保證每個要素至少有一個鄰居」的距離，TA07 是 2810.5256 m。'],['Weights Matrix File','','dd','']],
@@ -1809,8 +1809,8 @@ function draw(cv,spec,st){const dpr=window.devicePixelRatio||1;const W=cv.client
    if(j>=0){const dg=geom('debris');c.strokeStyle='#d6127e';c.lineWidth=3.5;for(const r of dg.f[j]){c.beginPath();for(let k=0;k<r.length;k+=2){const x=sx(r[k]),y=sy(r[k+1]);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}}
    const cc=nt.c[i];c.fillStyle='#0b4f6c';c.font='700 12px "Noto Sans TC",sans-serif';halo(c,`${A.TOWNNAME[i]}${A.VILLNAME[i]}：NEAR_FID ${fid}，NEAR_DIST ${Math.round(A.NEAR_DIST[i]).toLocaleString()} m`,sx(cc[0])-80,sy(cc[1])-14)}
   else if(s.k==='fish'){const l=G.L[s.L];const b=l.b,cs=l.cell;let ex=b[2];if(isNew(s))ex=b[0]+(b[2]-b[0])*ease(t);c.strokeStyle='#3b6db3';c.lineWidth=cs<1000?.5:1;c.globalAlpha=.8;c.beginPath();for(let x=b[0];x<=ex+1;x+=cs){c.moveTo(sx(x),sy(b[1]));c.lineTo(sx(x),sy(b[3]))}for(let y=b[1];y<=b[3]+1;y+=cs){c.moveTo(sx(b[0]),sy(y));c.lineTo(sx(ex),sy(y))}c.stroke()}
-  else if(s.k==='rect'){const g=geom(s.of);let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;for(let i=0;i<g.n;i++){const x=g.xy[2*i],y=g.xy[2*i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const e=isNew(s)?ease(t):1,cx=(x0+x1)/2,cy=(y0+y1)/2;c.setLineDash([6,4]);c.strokeStyle='#d6127e';c.lineWidth=2;c.strokeRect(sx(cx-(cx-x0)*e),sy(cy+(y1-cy)*e),(x1-x0)*e*vw.s,(y1-y0)*e*vw.s);c.setLineDash([]);
-   if(e>.95){c.fillStyle='#d6127e';c.font='600 12px "Noto Sans TC",sans-serif';c.fillText(`研究範圍 A = ${((x1-x0)*(y1-y0)/1e6).toFixed(1)} km²（預設：包住所有點的矩形）`,sx(x0)+4,sy(y1)-6)}}
+  else if(s.k==='rect'){const m=G.L['mbr_'+s.of];const g=geom('mbr_'+s.of);const e=isNew(s)?ease(t):1,cc=g.c[0];c.setLineDash([6,4]);c.strokeStyle='#d6127e';c.lineWidth=2;c.beginPath();path(c,g.f[0],x=>sx(cc[0]+(x-cc[0])*e),y=>sy(cc[1]+(y-cc[1])*e));c.stroke();c.setLineDash([]);
+   if(e>.95){const r=g.f[0][0];let top=0;for(let k=2;k<r.length;k+=2)if(r[k+1]>r[top+1])top=k;c.fillStyle='#b3105f';c.font='600 12px "Noto Sans TC",sans-serif';halo(c,`研究範圍 A = ${m.a.area_km2[0]} km²（預設：面積最小的外接矩形，可以斜放）`,sx(r[top])-150,sy(r[top+1])-8);halo(c,`→ 期望平均距離 = 0.5 ÷ √(n ÷ A) ≈ ${m.a.expected[0]} m`,sx(r[top])-150,sy(r[top+1])+8)}}
   else if(s.k==='ring'){const ctr=ringCenter(s);const x=sx(ctr[0]),y=sy(ctr[1]);const rs=s.rs||[s.r];const e=isNew(s)?t:1;c.strokeStyle=s.c||'#d6127e';
    rs.forEach((r,j)=>{const show=isNew(s)?Math.min(1,Math.max(0,e*rs.length-j)):1;if(show<=0)return;const hl=(s.hl||[]).includes(r);c.globalAlpha=hl?1:(rs.length>1?.55:1);c.lineWidth=hl?3:(rs.length>1?1:2.5);c.setLineDash(hl||rs.length===1?[]:[3,3]);c.beginPath();c.arc(x,y,r*vw.s*show,0,7);c.stroke();if(hl&&show>=1){c.fillStyle=s.c||'#d6127e';c.font='700 12px "Noto Sans TC",sans-serif';halo(c,`${r.toLocaleString()} m`,x+r*vw.s*.71+4,y-r*vw.s*.71)}});
    c.setLineDash([]);c.globalAlpha=1;c.beginPath();c.arc(x,y,4,0,7);c.fillStyle=s.c||'#d6127e';c.fill();if(rs.length===1&&(!isNew(s)||t>.9)){c.font='700 12px "Noto Sans TC",sans-serif';halo(c,`${s.lbl||'鄰居範圍'} ${s.r.toLocaleString()} m`,x+8,y-8)}}
