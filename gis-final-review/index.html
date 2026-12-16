@@ -238,7 +238,7 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 .sim .st{padding:4px 10px;cursor:default}.sim .st.on{border-bottom:3px solid #2c7ac9;font-weight:600}.sim .st.ctx{background:#fff4c2;border-radius:2px 2px 0 0}
 .sim .w-rib{position:relative;min-height:84px}
 .sbody{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;height:400px}
-.scont{border-right:1px solid #d6d6d6;font-size:12px;position:relative;overflow:hidden}
+.scont{border-right:1px solid #d6d6d6;font-size:12px;position:relative;overflow:auto}
 .scont .ly.newl{background:#e8f6e8;animation:newin .8s}.nb{background:#1d7a46;color:#fff;font-size:10px;border-radius:3px;padding:0 4px;font-weight:600}
 @keyframes newin{from{background:#bfe8bf}to{background:#e8f6e8}}
 .smap{position:relative;overflow:hidden;background:#e9efe4;background-image:linear-gradient(#dfe7d8 1px,transparent 1px),linear-gradient(90deg,#dfe7d8 1px,transparent 1px);background-size:40px 40px}
@@ -268,6 +268,15 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 .opbox .opcrumb{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.sim .hl{animation:none}}
 .spane .gp{max-width:none;box-shadow:none;border:0;border-radius:0;padding-bottom:6px}.spane .prow{position:relative}
+.mcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.mcv:active{cursor:grabbing}
+.mctl{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:3px;z-index:2}.mctl button{width:30px;height:30px;border:1px solid #9aa;background:#fff;border-radius:4px;font-size:16px;line-height:1;cursor:pointer;color:#333}.mctl button:hover{background:#eef5fc}
+.mshot{position:absolute;top:8px;right:8px;z-index:2;border:0;background:rgba(19,36,46,.85);color:#fff;font:600 12px "Noto Sans TC",sans-serif;padding:5px 10px;border-radius:5px;cursor:zoom-in}
+.msrc{position:absolute;right:6px;bottom:6px;z-index:1;background:rgba(255,255,255,.85);color:#4d5f68;font-size:10.5px;padding:1px 6px;border-radius:3px;max-width:60%;text-align:right;pointer-events:none}
+.mtoast.top{top:44px;bottom:auto;left:46px;right:8px;z-index:2;pointer-events:none}
+.mpop{position:absolute;z-index:3;background:#fff;border:1px solid #9aa;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:12px;padding:6px 26px 6px 8px;min-width:150px;max-width:220px;color:#222}.mpop b{display:block;margin-bottom:3px;color:#2c7ac9;word-break:break-all}.mpop div{display:flex;gap:6px;justify-content:space-between;border-top:1px solid #eee;padding:2px 0}.mpop div span{color:#777}.mpop button{position:absolute;top:2px;right:2px;border:0;background:none;cursor:pointer;font-size:12px;color:#666;padding:4px}
+.lgd{padding:2px 6px 6px 30px;font-size:11px;color:#333}.lg-t{font-weight:600;margin:2px 0}.lg-i{display:flex;align-items:center;gap:5px;line-height:1.35;margin:1px 0}.lg-i b{flex:0 0 14px;height:11px;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.lg-r{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}.lg-r i{grid-column:1/3;height:10px;border:1px solid rgba(0,0,0,.2)}.lg-r span:last-child{text-align:right}
+.w-xy{order:-1;margin-right:auto;color:#555;font-variant-numeric:tabular-nums}
 </style>
 <nav class="tabs" aria-label="單元"><div class="row" id="tabrow">
 <a href="#exam">考試與讀法</a><span class="grp">期中前</span><a href="#w1">W1 入門</a><a href="#w2">W2 座標</a><a href="#w3">W3 向量 I</a><a href="#w4">W4 向量 II</a><a href="#w5">W5 數化</a><a href="#mid">期中解題</a><span class="grp">期末範圍</span><a href="#w6">W6 空間內插</a><a href="#w7">W7 空間統計 I</a><a href="#w8">W8 空間統計 II</a><a href="#w9">W9 網格資料</a><a href="#w10">W10 地形與排版</a><a href="#tools">ArcGIS 介面與工具</a><a href="#hw">作業回顧與踩雷</a><a href="#lab">上機流程與情境題</a><a href="#quiz">選擇題測驗</a>
@@ -313,7 +322,7 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 <tr><td>第 3 天</td><td>挑 3 題情境題實際在 ArcGIS 做一遍；把踩雷清單看過一次；最後重做錯的選擇題</td><td>作業回顧、上機情境題</td></tr>
 </tbody></table>
 <div class="tip">期中前的 W1–W5 和「期中解題」也整理進來了：期末考以 W6–W10 為主，但座標、選取、Join、疊合、Near 這些前處理是每一題的基礎。時間不夠時先看「期中解題」，它把 W1–W5 的工具全部串起來。</div>
-<div class="tip">每一週的每個操作都是可以點的 ArcGIS 模擬：<b>粉紅框閃爍的地方就是下一步要點的</b>，可以直接點它、按「下一步」，或按「自動播放」看整個流程；最後一步會把新圖層加進 Contents、屬性表標出新欄位、地圖換成你作業的結果，點地圖可看完整截圖。</div>
+<div class="tip">每一週的每個操作都是可以點的 ArcGIS 模擬：<b>粉紅框閃爍的地方就是下一步要點的</b>，可以直接點它、按「下一步」，或按「自動播放」看整個流程；最後一步會把新圖層加進 Contents、屬性表標出新欄位。W6–W10 的地圖是從你作業的 gdb 讀出圖層畫的：按 Run 之前是輸入圖層，按完會用動畫變成你的輸出結果，Contents 會出現圖例；地圖可以拖曳、按 ＋／－ 縮放（或按住 Ctrl 滾輪），點一個里或一個點會跳出屬性，右上角「📷 你的截圖」可以對照 ArcGIS 原畫面。W10 你沒有存專案，地圖是照 td10 步驟用 DEM 重算的。W1–W5 和期中目前還是截圖。</div>
 <div class="tip">標示 <span class="add">補充</span> 的內容不在老師或助教的講義上，是為了讓觀念完整而加的標準說法（多數取自 ArcGIS Pro 官方說明）。考試以講義為主，補充內容幫你理解，不一定會考。</div>
 </div></section>
 
@@ -342,7 +351,7 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 <p>這週兩份作業做的是同一件事：手上只有零星的點，想知道「沒有點的地方」值是多少。下面照你實際操作的順序走一遍，每一步先看你做了什麼、得到什麼，再補上背後的觀念。</p>
 <div class="scroll"><table class="stack"><thead><tr><th>作業</th><th>資料</th><th>要你做的事</th></tr></thead><tbody><tr><td><b>td06</b></td><td>Airbnb listings（price）</td><td>XY Table To Point → IDW → Kriging → Natural Neighbor → Spline → 250／1500／2500 m Fishnet + Spatial Join → 觀察 MAUP</td></tr><tr><td><b>TA06</b></td><td>實價登錄 tpe_price（總價元）</td><td>建資料集、Dissolve 行政區 → 四種內插，每種都換參數試 → 回答 IDW 與 Kriging 的差別、台北車站比較、p-value</td></tr></tbody></table></div>
 <p>貫穿全週的一句話：空間上的東西<b>越近越像</b>。問「你家有沒有下雨」，問對面鄰居很準，問隔壁縣市就不準。四種方法的差別只在「近」怎麼定義、「像」怎麼加權。</p>
-<article class="step"><div class="stephead"><span class="stepn">TA06 ①／td06 ①</span><h3>前處理：建資料集、把表格變成點</h3></div><div class="did"><div class="lab">你做了什麼</div><p>建 TWD97 Feature Dataset，Taipei_village 匯入資料集、tpe_price 表格匯入 gdb；用 <a href="#tools/xy">XY Table To Point</a> 把表格轉成點，再 <a href="#tools/dis">Dissolve</a> 把村里依 TOWNNAME 合成行政區（Taipei_town），後面內插的 Mask 和地圖外框都用它。td06 也是一樣的開頭，只是點換成 Airbnb listings。</p><div class="opbox" data-v="[{&quot;n&quot;: &quot;① XY Table To Point&quot;, &quot;t&quot;: &quot;xy&quot;, &quot;o&quot;: {&quot;Input Table&quot;: &quot;tpe_price_v2&quot;, &quot;Output Feature Class&quot;: &quot;hw06.gdb\\TWD_97\\tpe_price_XYTableToPoint&quot;}, &quot;r&quot;: &quot;點出現在台北市範圍內，表示座標系統選對。&quot;}, {&quot;n&quot;: &quot;② Dissolve&quot;, &quot;t&quot;: &quot;dis&quot;, &quot;o&quot;: {&quot;Input Features&quot;: &quot;Taipei_village&quot;, &quot;Output Feature Class&quot;: &quot;Taipei_town&quot;, &quot;Dissolve Fields&quot;: &quot;TOWNNAME&quot;, &quot;Statistics Fields&quot;: &quot;&quot;}, &quot;img&quot;: &quot;w6_dissolve&quot;, &quot;cap&quot;: &quot;&lt;b&gt;TA06 前處理&lt;/b&gt;：Dissolve 把 Taipei_village 依 TOWNNAME 合成 Taipei_town，右邊 Catalog 可以看到資料都在 TWD_97 資料集裡。&quot;, &quot;r&quot;: &quot;456 個里合成 12 個行政區。&quot;}]"></div></div><div class="lab lab2">觀念</div><div class="concept"><h4 class="ch">座標系統怎麼選</h4><p>XY Table To Point 的 Coordinate System 要填<b>原始座標本來是什麼</b>：X 約 30 萬、Y 約 277 萬是 TWD97 TM2（公尺）；X 約 121、Y 約 25 是經緯度（WGS84）。內插和後面所有距離計算都要公尺，所以點要放進 TWD97 資料集，ArcGIS 會自動投影過去。作業規定「feature 放資料集、table 放 gdb」，因為 table 沒有幾何，不能放進資料集。</p></div><div class="exam"><div class="lab">考試可能這樣問</div><ul><li>CSV 的座標欄位是 121.5、25.0，XY Table To Point 該選哪個座標系統？</li><li>為什麼內插前要把點放進投影座標的資料集？</li></ul></div></article><article class="step"><div class="stephead"><span class="stepn">td06 ②／TA06 ④</span><h3>IDW：越近的點說話越大聲</h3></div><div class="did"><div class="lab">你做了什麼</div><p>td06 用 Airbnb 的 price 跑 IDW；TA06 用總價元跑了五次，每次只改一個參數：Power 2、Power 3、Number of points 24、Maximum distance 1000。Mask 都設 Taipei_town。</p><div class="opbox" data-v="[{&quot;n&quot;: &quot;Power 2&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric2&quot;, &quot;Power&quot;: &quot;2&quot;}, &quot;img&quot;: &quot;w6_idw_p2&quot;, &quot;cap&quot;: &quot;&lt;b&gt;TA06 IDW Power 2&lt;/b&gt;：右邊 Geoprocessing 看 Power 2、Search radius Variable、Number of points 12。圖例最大到 4.5 億，最小 4,849 萬：在樣本範圍內。&quot;, &quot;r&quot;: &quot;圖例 48,493,521 – 449,685,216，都在樣本範圍內。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}, {&quot;n&quot;: &quot;Power 3&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric3&quot;, &quot;Power&quot;: &quot;3&quot;}, &quot;img&quot;: &quot;w6_idw_p3&quot;, &quot;cap&quot;: &quot;&lt;b&gt;IDW Power 3&lt;/b&gt;：和上一張比，點周圍的同心圓更小更集中，因為遠處點的權重衰減更快。&quot;, &quot;r&quot;: &quot;牛眼更小更集中。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}, {&quot;n&quot;: &quot;點數 24&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric4&quot;, &quot;Number of points&quot;: &quot;24&quot;}, &quot;img&quot;: &quot;w6_idw_n24&quot;, &quot;cap&quot;: &quot;&lt;b&gt;IDW Number of points 24&lt;/b&gt;：每格用更多點平均，表面更平滑、極端值被稀釋。&quot;, &quot;r&quot;: &quot;每格用 24 個點平均，表面更平滑。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}, {&quot;n&quot;: &quot;最大距離 1000&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric5&quot;, &quot;Maximum distance&quot;: &quot;1000&quot;}, &quot;img&quot;: &quot;w6_idw_max1000&quot;, &quot;cap&quot;: &quot;&lt;b&gt;IDW Maximum distance 1000&lt;/b&gt;：1 km 內點不夠時就只用找得到的點，出現邊界清楚的斑塊。&quot;, &quot;r&quot;: &quot;1 km 內點不夠就只用找得到的點，出現斑塊。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}]"></div><p><b>從這四張圖看到的</b>：Power 從 2 變 3，點周圍的「牛眼」更小更集中；點數從 12 變 24，表面更平滑；設了 1000 m 上限，遠處找不到點就只用附近幾個，出現邊界清楚的斑塊。所有圖例的最小值都是正的（約 4,849 萬），沒有負的房價。</p></div><div class="lab lab2">觀念</div><div class="concept"><h4 class="ch">IDW 反距離加權：越近的點，說話越大聲</h4>
+<article class="step"><div class="stephead"><span class="stepn">TA06 ①／td06 ①</span><h3>前處理：建資料集、把表格變成點</h3></div><div class="did"><div class="lab">你做了什麼</div><p>建 TWD97 Feature Dataset，Taipei_village 匯入資料集、tpe_price 表格匯入 gdb；用 <a href="#tools/xy">XY Table To Point</a> 把表格轉成點，再 <a href="#tools/dis">Dissolve</a> 把村里依 TOWNNAME 合成行政區（Taipei_town），後面內插的 Mask 和地圖外框都用它。td06 也是一樣的開頭，只是點換成 Airbnb listings。</p><div class="opbox" data-v="[{&quot;n&quot;: &quot;① XY Table To Point&quot;, &quot;t&quot;: &quot;xy&quot;, &quot;o&quot;: {&quot;Input Table&quot;: &quot;tpe_price_v2&quot;, &quot;Output Feature Class&quot;: &quot;hw06.gdb\\TWD_97\\tpe_price_XYTableToPoint&quot;}, &quot;r&quot;: &quot;點出現在台北市範圍內，表示座標系統選對。&quot;}, {&quot;n&quot;: &quot;② Dissolve&quot;, &quot;t&quot;: &quot;dis&quot;, &quot;o&quot;: {&quot;Input Features&quot;: &quot;Taipei_village&quot;, &quot;Output Feature Class&quot;: &quot;Taipei_town&quot;, &quot;Dissolve Fields&quot;: &quot;TOWNNAME&quot;, &quot;Statistics Fields&quot;: &quot;&quot;}, &quot;img&quot;: &quot;w6_dissolve&quot;, &quot;cap&quot;: &quot;&lt;b&gt;TA06 前處理&lt;/b&gt;：Dissolve 把 Taipei_village 依 TOWNNAME 合成 Taipei_town，右邊 Catalog 可以看到資料都在 TWD_97 資料集裡。&quot;, &quot;r&quot;: &quot;456 個里合成 12 個行政區。&quot;}]"></div></div><div class="lab lab2">觀念</div><div class="concept"><h4 class="ch">座標系統怎麼選</h4><p>XY Table To Point 的 Coordinate System 要填<b>原始座標本來是什麼</b>：X 約 30 萬、Y 約 277 萬是 TWD97 TM2（公尺）；X 約 121、Y 約 25 是經緯度（WGS84）。內插和後面所有距離計算都要公尺，所以點要放進 TWD97 資料集，ArcGIS 會自動投影過去。作業規定「feature 放資料集、table 放 gdb」，因為 table 沒有幾何，不能放進資料集。</p></div><div class="exam"><div class="lab">考試可能這樣問</div><ul><li>CSV 的座標欄位是 121.5、25.0，XY Table To Point 該選哪個座標系統？</li><li>為什麼內插前要把點放進投影座標的資料集？</li></ul></div></article><article class="step"><div class="stephead"><span class="stepn">td06 ②／TA06 ④</span><h3>IDW：越近的點說話越大聲</h3></div><div class="did"><div class="lab">你做了什麼</div><p>td06 用 Airbnb 的 price 跑 IDW；TA06 用總價元跑了五次，每次只改一個參數：Power 2、Power 3、Number of points 24、Maximum distance 1000。Mask 都設 Taipei_town。</p><div class="opbox" data-v="[{&quot;n&quot;: &quot;Power 2&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric2&quot;, &quot;Power&quot;: &quot;2&quot;}, &quot;img&quot;: &quot;w6_idw_p2&quot;, &quot;cap&quot;: &quot;&lt;b&gt;TA06 IDW Power 2&lt;/b&gt;：右邊 Geoprocessing 看 Power 2、Search radius Variable、Number of points 12。圖例最大約 4.5 億，最小約 4.8 萬（48,493.521）：都在樣本範圍內。&quot;, &quot;r&quot;: &quot;圖例 48,493.521 – 449,685,216，都在樣本範圍內。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}, {&quot;n&quot;: &quot;Power 3&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric3&quot;, &quot;Power&quot;: &quot;3&quot;}, &quot;img&quot;: &quot;w6_idw_p3&quot;, &quot;cap&quot;: &quot;&lt;b&gt;IDW Power 3&lt;/b&gt;：和上一張比，點周圍的同心圓更小更集中，因為遠處點的權重衰減更快。&quot;, &quot;r&quot;: &quot;牛眼更小更集中。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}, {&quot;n&quot;: &quot;點數 24&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric4&quot;, &quot;Number of points&quot;: &quot;24&quot;}, &quot;img&quot;: &quot;w6_idw_n24&quot;, &quot;cap&quot;: &quot;&lt;b&gt;IDW Number of points 24&lt;/b&gt;：每格用更多點平均，表面更平滑、極端值被稀釋。&quot;, &quot;r&quot;: &quot;每格用 24 個點平均，表面更平滑。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}, {&quot;n&quot;: &quot;最大距離 1000&quot;, &quot;t&quot;: &quot;idw&quot;, &quot;o&quot;: {&quot;Output raster&quot;: &quot;Idw_tpe_pric5&quot;, &quot;Maximum distance&quot;: &quot;1000&quot;}, &quot;img&quot;: &quot;w6_idw_max1000&quot;, &quot;cap&quot;: &quot;&lt;b&gt;IDW Maximum distance 1000&lt;/b&gt;：1 km 內點不夠時就只用找得到的點，出現邊界清楚的斑塊。&quot;, &quot;r&quot;: &quot;1 km 內點不夠就只用找得到的點，出現斑塊。&quot;, &quot;env&quot;: &quot;Mask = Taipei_town&quot;}]"></div><p><b>從這四張圖看到的</b>：Power 從 2 變 3，點周圍的「牛眼」更小更集中；點數從 12 變 24，表面更平滑；設了 1000 m 上限，遠處找不到點就只用附近幾個，出現邊界清楚的斑塊。所有圖例的最小值都是正的（Power 2 約 4.8 萬元、Power 3 只剩約 709 元），沒有負的房價。</p></div><div class="lab lab2">觀念</div><div class="concept"><h4 class="ch">IDW 反距離加權：越近的點，說話越大聲</h4>
 <div class="eq">\[\hat z(x)=\frac{\sum_{i=1}^{n} w_i\,z_i}{\sum_{i=1}^{n} w_i},\qquad w_i=\frac{1}{d_i^{\,p}}\]</div>
 <dl class="term">
 <dt>\(\hat z(x)\)</dt><dd>要推估的那一格的值</dd>
@@ -829,7 +838,7 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 <tr><td>Cluster and Outlier (LISA)</td><td>LMiIndex、LMiZScore、LMiPValue、COType、SpatialLag</td><td>COType = HH/HL/LH/LL</td></tr>
 <tr><td>Density-based Clustering</td><td>CLUSTER_ID（−1 = 雜訊）</td><td>OPTICS 另有 REACHORDER、REACHDIST</td></tr>
 <tr><td>Multivariate Clustering</td><td>CLUSTER_ID、IS_SEED</td><td>附 Box-Plots、Features Per Cluster 圖表</td></tr>
-<tr><td>Spatial Outlier Detection</td><td>LOF、OUTLIER</td><td>1 = 離群</td></tr>
+<tr><td>Spatial Outlier Detection</td><td>OUTLIER_ID、NTHDIST（你的 td08 輸出）</td><td>OUTLIER_ID 1 = 離群；NTHDIST 是到第 N 個鄰居的距離，看欄位名可知這次跑的是全域（Global）離群，選局部（Local）才會多 LOF 欄</td></tr>
 <tr><td>Raster to Point</td><td>pointid、grid_code</td><td>grid_code = 格子值</td></tr>
 <tr><td>Raster to Polygon</td><td>gridcode</td><td>注意少了底線</td></tr>
 <tr><td>Feature To Point</td><td>ORIG_FID</td><td>對應原面的 ID</td></tr>
@@ -922,6 +931,7 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="map/geo.js"></script>
 <script>
 {
 /* ---------- utilities ---------- */
@@ -1277,22 +1287,22 @@ const TOOLS=[
 out:'gdb 裡出現一個資料集圖示，之後所有 feature class 都存進去；table 不能放進資料集，只能放 gdb。',err:['輸出時要確認路徑中間有 \\TWD_97\\，預設常常存到 gdb 外層。']},
 {id:'xy',w:'共通',n:'XY Table To Point',where:'Map → Add Data ▾ → XY Point Data；或搜尋 XY Table To Point',p:[
 ['Input Table','飲料點POI.csv','dd','CSV 或 gdb 表格。','req'],['Output Feature Class','…gdb\\TWD_97\\飲料點POI_XYTableToPoint','tx','建議存進 TWD_97 資料集。','req'],['X Field','X','dd','經度或 TWD97 X。ArcGIS 會自動猜 lon、x、POINT_X 這類欄位，<b>要確認猜對</b>。','req'],['Y Field','Y','dd','緯度或 TWD97 Y。','req'],['Z Field','','dd','通常空白。'],['Coordinate System','TWD_1997_TM_Taiwan','dd','<b>這裡填的是原始座標「本來」是什麼</b>，不是你想轉成什麼。X 約 30 萬、Y 約 277 萬 → TWD97 TM2；X 約 121、Y 約 25 → GCS WGS 1984。你 TA08 選成 WGS84，點全部飛到沖繩那霸；w8td 相反，經緯度選成公尺座標，56,139 筆幾何全空。','req']],
-out:{name:'飲料點POI_XYTableToPoint',cols:['OBJECTID','Shape','名稱','地址','X','Y'],nw:[1],rows:[['1','Point','…','…','303974.1','2771839.5']]},my:['w8_xy_warn'],err:['WARNING 130066：「The specified spatial reference is different than the spatial reference of feature dataset」只是警告，代表輸入座標和資料集不同、ArcGIS 會投影；但如果輸入座標本來就選錯，投影後位置就會錯。']},
+out:{name:'飲料點POI_XYTableToPoint',cols:['OBJECTID','Shape','類型','店名','POINT_X','POINT_Y'],nw:[1],rows:[['1','Point','飲料店','台北伊通店','303974.586','2771839.637'],['2','Point','飲料店','台北南西三店(輕食限定)','302561.842','2771720.791']]},my:['w8_xy_warn'],err:['WARNING 130066：「The specified spatial reference is different than the spatial reference of feature dataset」只是警告，代表輸入座標和資料集不同、ArcGIS 會投影；但如果輸入座標本來就選錯，投影後位置就會錯。']},
 {id:'sba',w:'共通',n:'Select By Attributes',where:'Map → Selection → Select By Attributes；或屬性表上方 Select By Attributes',p:[
 ['Input Rows','Taipei_HotSpots','dd','要選的圖層或表格。','req'],['Selection type','New selection','sel','New／Add to／Remove from／Select subset。'],['Expression','Gi_Bin  is equal to  3','sql','用 Where 句子組：欄位 → 運算子 → 值。切到 SQL 模式可以直接打 <code>Gi_Bin = 3</code>、<code>TOWNNAME LIKE \'%中正%\'</code>。文字要單引號；LIKE 的 % 是任意字元。'],['Invert Where Clause','','chk','反向選取。']],
 out:'不產生新檔案，只把符合的要素變成選取狀態（地圖上變青色）。要留下結果要 Data → Export Features。之後跑的工具<b>只會處理被選的要素</b>。',err:['做完記得 Clear，不然下一個工具只算一部分。']},
 {id:'sj',w:'共通',n:'Spatial Join',where:'Analysis → Tools 群組 → Spatial Join',p:[
 ['Target Features','Grid_1500m','dd','結果的「主體」，每個 target 一列。算每格有幾個點 → target 是格網。','req'],['Join Features','listings_XYTableToPoint','dd','要被計數或帶屬性過來的圖層。','req'],['Output Feature Class','gonGrid_1500m_SpatialJoin','tx','','req'],['Join Operation','Join one to one','sel','一對一：多個點落在同一格會彙總成一列，並產生 Join_Count。'],['Keep All Target Features','✓','chk','勾選才會保留沒有點的格子（Join_Count = 0）。'],['Match Option','Intersect','sel','空間關係：Intersect、Within、Contains、Within a distance…'],['Search Radius','','num','Match Option 選 within a distance 時才用。']],
-out:{name:'gonGrid_1500m_SpatialJoin',cols:['OBJECTID','Shape','Join_Count','TARGET_FID','…'],nw:[2,3],rows:[['1','Polygon','0','1',''],['2','Polygon','34','2','']]},my:['w6td_grid1500','w6td_grid2500'],err:['<b>Add Spatial Join</b> 是另一個工具：直接把欄位加到原圖層，不產生新檔（TA07／TA08 用它），但原圖層若有暫時的 Add Join 就會出現 ERROR 000499 not editable。']},
+out:{name:'gonGrid_1500m_SpatialJoin',cols:['OBJECTID','Shape','Join_Count','TARGET_FID','…'],nw:[2,3],rows:[['1','Polygon','0','0',''],['24','Polygon','2','23','']]},my:['w6td_grid1500','w6td_grid2500'],err:['<b>Add Spatial Join</b> 是另一個工具：直接把欄位加到原圖層，不產生新檔（TA07／TA08 用它），但原圖層若有暫時的 Add Join 就會出現 ERROR 000499 not editable。']},
 {id:'jf',w:'共通',n:'Join Field',where:'搜尋 Join Field（Data Management）',p:[
 ['Input Table','TPE_Village','dd','要被加欄位的圖層。','req'],['Input Join Field','VID','dd','兩邊對應的鍵，型態要一樣（都是 Text 或都是數字）。','req'],['Join Table','TPE_POP','dd','提供欄位的表格。','req'],['Join Table Field','V_ID','dd','','req'],['Transfer Fields','P_CNT','fields','只帶需要的欄位，不選就全帶。']],
 out:'永久寫入欄位到 Input Table。相對地，Add Join 是暫時的連結，關掉或 Remove Join 就沒了。',err:['代碼格式不同（63000010-002 vs 63000010002）要先用 Calculate Field 整理。']},
 {id:'cf',w:'共通',n:'Calculate Field',where:'屬性表 → Calculate；或搜尋 Calculate Field',p:[
 ['Input Table','NoFlood_Intersect','dd','','req'],['Field Name (Existing or New)','POP_dry2','dd','直接打新名字就是新增欄位，按 Tab 後會出現 Field Type。','req'],['Field Type','Double','sel','<b>新欄位一定要選型態</b>：人口、面積用 Double 或 Long；代碼用 Text。沒選時常預設成 Text，數字存進去算不了。'],['Expression Type','Python 3','sel',''],['Expression','POP_dry2 = !P_DEN! * !Shape_Area! / 1000000','sql','欄位用驚嘆號包起來。整理代碼：<code>!V_ID!.replace(\'-\',\'\')</code>；文字轉數字：<code>int(!P_CNT!) if !P_CNT!.isdigit() else None</code>。','req']],
-out:{name:'NoFlood_Intersect',cols:['OBJECTID','VILLCODE','POP','P_DEN','Shape_Area','POP_dry2'],nw:[5],rows:[['1','63000010002','7043','15210.3','452311.2','6879.6']]},err:['ERROR 000496 Table is being edited → Edit → Save。','欄位名稱不分大小寫：已有 POP 就不能再新增 pop。']},
+out:{name:'Noflood_Intersect',cols:['OBJECTID','VILLCODE','VILLNAME','POP','Den','Shape_Area','POP_dry2'],nw:[6],rows:[['1','63000100037','蘆洲里','1264','1637.55','177623.72','290.87']]},err:['ERROR 000496 Table is being edited → Edit → Save。','欄位名稱不分大小寫：已有 POP 就不能再新增 pop。']},
 {id:'dis',w:'共通',n:'Dissolve（Pairwise Dissolve）',where:'搜尋 Dissolve 或 Pairwise Dissolve',p:[
 ['Input Features','Taipei_village','dd','','req'],['Output Feature Class','Taipei_town','tx','','req'],['Dissolve Fields','TOWNNAME','fields','依哪個欄位合併。空白就全部合成一個。'],['Statistics Fields','POP_dry2 ／ Sum','tbl','合併時順便加總、平均。輸出欄位叫 SUM_POP_dry2。'],['Create multipart features','✓','chk','允許不相連的面合成一筆。']],
-out:{name:'Noflood_Intersect_Dissolve',cols:['OBJECTID','Shape','SUM_POP_dry2','Shape_Length','Shape_Area'],nw:[2],rows:[['1','Polygon','415478.228835','330732.1','148921436.5']]},my:['w6_dissolve','w9_noflood'],err:['輸入選到點圖層（RasterT_RasterC2）會變 multipoint；要選面（RasterT_RasterT2）。']},
+out:{name:'Noflood_Intersect_Dissolve',cols:['OBJECTID','Shape','SUM_POP_dry2','Shape_Length','Shape_Area'],nw:[2],rows:[['1','Polygon','415478.23','330732.1','148921438.5']]},my:['w6_dissolve','w9_noflood'],err:['輸入選到點圖層（RasterT_RasterC2）會變 multipoint；要選面（RasterT_RasterT2）。']},
 // W6
 {id:'fish',w:'W6',n:'Create Fishnet',where:'搜尋 Create Fishnet（Data Management）',p:[
 ['Output Feature Class','Grid_1500m','tx','','req'],['Template Extent','Taipei_town','dd','選圖層會自動填 Origin 和右上角座標。'],['Fishnet Origin Coordinate','（自動）','num','左下角。'],['Y-Axis Coordinate','（自動）','num','決定格網方向，通常只比 Origin 的 Y 多一點。'],['Cell Size Width','1500','num','單位跟座標系統：TWD97 是公尺。','req'],['Cell Size Height','1500','num','','req'],['Number of Rows','0','num','填 0 讓它依 extent 自動算。'],['Number of Columns','0','num',''],['Create Label Points','✓','chk','預設勾選，會多產生一個 _label 點圖層。'],['Geometry Type','Polygon','sel','要做 Spatial Join 計數要選 Polygon（預設是 Polyline）。']],
@@ -1317,13 +1327,13 @@ out:'不產生新檔，只改圖層外觀。',my:['w6_idw_zoom','w6_kri_zoom']},
 // W7
 {id:'mc',w:'W7',n:'Mean Center ／ Median Center',where:'搜尋 Mean Center（Spatial Statistics → Measuring Geographic Distributions）',p:[
 ['Input Feature Class','TrafficAccident_11201','dd','','req'],['Output Feature Class','TrafficAccident_11201_MeanCenter','tx','','req'],['Weight Field','','dd','加權，例如以當事人數或人口加權。'],['Case Field','處理別_編號','dd','依欄位分組，每組各算一個中心。td07 截圖的圖例 1、2 就是 Case Field 的值。'],['Dimension Field','','dd','Mean Center 才有，算某屬性的平均。']],
-out:{name:'TrafficAccident_11201_MeanCenter',cols:['OBJECTID','Shape','XCoord','YCoord','處理別_編號'],nw:[2,3],rows:[['1','Point','305096.3','2775470.6','1'],['2','Point','304890.1','2775120.2','2']]},my:['w7td_meancenter'],err:['需要投影座標，經緯度會算錯距離。']},
+out:{name:'TrafficAccident_11201_MeanCenter',cols:['OBJECTID','Shape','XCoord','YCoord','處理別_編號'],nw:[2,3],rows:[['1','Point','303318.145','2772551.972','1'],['2','Point','304482.94','2771974.879','2']]},my:['w7td_meancenter'],err:['需要投影座標，經緯度會算錯距離。']},
 {id:'sd',w:'W7',n:'Standard Distance',where:'搜尋 Standard Distance',p:[
 ['Input Feature Class','TrafficAccident_11201','dd','','req'],['Output Standard Distance Feature Class','TrafficAccident_11201_StandardDistance','tx','','req'],['Circle Size','1 standard deviation','sel','1、2、3 倍標準差，分別約涵蓋 68%、95%、99% 的要素（假設常態）。'],['Weight Field','','dd',''],['Case Field','','dd','']],
-out:{name:'…_StandardDistance',cols:['OBJECTID','Shape','CenterX','CenterY','StdDist'],nw:[2,3,4],rows:[['1','Polygon','305096','2775470','5873.2']]},my:['w7td_sd']},
+out:{name:'…_StandardDistance',cols:['OBJECTID','Shape','CenterX','CenterY','StdDist','處理別_編號'],nw:[2,3,4],rows:[['1','Polygon','303318.1','2772552.0','4336.3','1'],['2','Polygon','304482.9','2771974.9','4860.0','2']]},my:['w7td_sd']},
 {id:'dd',w:'W7',n:'Directional Distribution（標準差橢圓）',where:'搜尋 Directional Distribution',p:[
 ['Input Feature Class','TrafficAccident_11207','dd','','req'],['Output Ellipse Feature Class','…_DirectionalDistribution','tx','','req'],['Ellipse Size','1 standard deviation','sel',''],['Weight Field','','dd',''],['Case Field','','dd','']],
-out:{name:'…_DirectionalDistribution',cols:['CenterX','CenterY','XStdDist','YStdDist','Rotation'],nw:[0,1,2,3,4],rows:[['305102','2775390','4210.5','6920.8','18.6']]},my:['w7td_ellipse'],err:['Rotation 是從正北順時針量的角度。']},
+out:{name:'…_DirectionalDistribution',cols:['CenterX','CenterY','XStdDist','YStdDist','Rotation','處理別_編號'],nw:[0,1,2,3,4],rows:[['303318.1','2772552.0','2048.7','5780.2','157.3','1'],['304482.9','2771974.9','4055.2','5549.3','152.6','2']]},my:['w7td_ellipse'],err:['Rotation 是從正北順時針量的角度。']},
 {id:'cfe',w:'W7',n:'Central Feature',where:'搜尋 Central Feature',p:[
 ['Input Feature Class','TrafficAccident_11201','dd','','req'],['Output Feature Class','TrafficAccident_11201_CentralFeature','tx','','req'],['Distance Method','Euclidean','sel','Euclidean 直線、Manhattan 棋盤（沿街道）。'],['Weight Field','','dd',''],['Self Potential Weight Field','','dd',''],['Case Field','','dd','']],
 out:'輸出原始資料中的一筆（或每組一筆），保留原欄位。',my:['w7td_central']},
@@ -1341,23 +1351,23 @@ out:'Messages：Moran\'s Index、Expected Index、Variance、z-score、p-value�
 out:'Messages 有每個距離的 Moran\'s I、z、p，以及 First Peak、Max Peak。History 裡點這個工具也能看到 First Peak = 1500、Maximum Peak = 1500（TA07）。',my:['w7_isa_table','w7_isa_chart','w7td_isa','w7_history']},
 {id:'rk',w:'W7',n:'Multi-Distance Spatial Cluster Analysis (Ripley\'s K)',where:'搜尋 Multi-Distance Spatial Cluster Analysis',p:[
 ['Input Feature Class','（點圖層）','dd','只能用點資料。','req'],['Output Table','Taipei_POP_ExportFeatures_MultiDistance','tx','','req'],['Number of Distance Bands','10','num',''],['Compute Confidence Envelope','99 permutations','sel','0 = 不算包絡線；9／99／999 次隨機排列。次數越多越慢（td07 跑了 5 分 29 秒）。'],['Display Results Graphically','✓','chk','產生 K Function 圖表。'],['Weight Field','','dd',''],['Beginning Distance','500','num',''],['Distance Increment','20','num',''],['Boundary Correction Method','None','sel','邊緣附近的點鄰居被低估，可選 Simulate outer boundary 等校正。'],['Study Area Method','Minimum enclosing rectangle','sel','']],
-out:{name:'…_MultiDistance',cols:['ExpectedK','ObservedK','DiffK','LwConfEnv','HiConfEnv'],nw:[0,1,2,3,4],rows:[['500','724.22','224.22','727.63','782.70']]},my:['w7td_ripley_tab','w7td_ripley_chart'],err:['判讀：ObservedK &gt; ExpectedK 為群聚，還要超出 HiConfEnv 才算顯著。td07 的表 L(d) 724–1051 都遠大於 ExpectedK 500–680，代表各距離都比隨機群聚。','td07 的包絡線（Min／Max L(d)）貼著觀測值、而不是圍繞 ExpectedK：ArcGIS 說明中，設了 Weight Field 時位置固定、只打亂權重值，包絡線就會落在觀測值附近；沒設權重時包絡線圍繞 ExpectedK。看到這種圖要先確認有沒有設權重。']},
+out:{name:'…_MultiDistance',cols:['ExpectedK','ObservedK','DiffK','LwConfEnv','HiConfEnv'],nw:[0,1,2,3,4],rows:[['500','724.22','224.22','727.63','782.70'],['520','758.74','238.74','761.37','816.80'],['540','788.67','248.67','790.33','845.87']]},my:['w7td_ripley_tab','w7td_ripley_chart'],err:['判讀：ObservedK &gt; ExpectedK 為群聚，還要超出 HiConfEnv 才算顯著。td07 的表 L(d) 724–1051 都遠大於 ExpectedK 500–680，代表各距離都比隨機群聚。','td07 的包絡線（Min／Max L(d)）貼著觀測值、而不是圍繞 ExpectedK：ArcGIS 說明中，設了 Weight Field 時位置固定、只打亂權重值，包絡線就會落在觀測值附近；沒設權重時包絡線圍繞 ExpectedK。看到這種圖要先確認有沒有設權重。']},
 // W8
 {id:'lisa',w:'W8',n:'Cluster and Outlier Analysis (Anselin Local Moran\'s I)',where:'搜尋 Cluster and Outlier Analysis',p:[
 ['Input Feature Class','Taipei','dd','','req'],['Input Field','Join_Count','dd','','req'],['Output Feature Class','Taipei_ClustersOutliers','tx','','req'],['Conceptualization of Spatial Relationships','Contiguity edges only','sel','TA08 助教指定 Contiguity edges only；td08 用 Inverse distance、3500 m。'],['Standardization','Row','sel',''],['Distance Band or Threshold Distance','','num','Contiguity 時不用填。'],['Apply False Discovery Rate (FDR) Correction','','chk','td08 有勾，TA08 沒勾。'],['Number of Permutations','499','sel','用來算 pseudo p-value 的隨機排列次數。']],
-out:{name:'Taipei_ClustersOutliers',cols:['SOURCE_ID','Join_Count','LMiIndex','LMiZScore','LMiPValue','COType','NNeighbors','ZTransform','SpatialLag'],nw:[2,3,4,5,6,7,8],rows:[['12','101','3.21','8.95','0.002','HL','6','11.9','-0.21'],['40','25','0.88','2.41','0.010','HH','5','2.74','0.32']]},my:['w8_lisa_gp','w8_lisa_map','w8_scatter','w8td_scatter'],err:['Moran\'s Scatterplot 的 R² 要在 Chart Properties → Trend → Show trend line 勾選才顯示。']},
+out:{name:'Taipei_ClustersOutliers',cols:['SOURCE_ID','Join_Count','LMiIndex','LMiZScore','LMiPValue','COType','NNeighbors','ZTransform','SpatialLag'],nw:[2,3,4,5,6,7,8],rows:[['11','6','0.280','1.746','0.050','HH','5','0.325','0.864'],['20','5','-0.084','-1.167','0.004','HL','7','0.191','-0.444']]},my:['w8_lisa_gp','w8_lisa_map','w8_scatter','w8td_scatter'],err:['Moran\'s Scatterplot 的 R² 要在 Chart Properties → Trend → Show trend line 勾選才顯示。']},
 {id:'hs',w:'W8',n:'Hot Spot Analysis (Getis-Ord Gi*)',where:'搜尋 Hot Spot Analysis',p:[
 ['Input Feature Class','Taipei','dd','','req'],['Input Field','Join_Count','dd','','req'],['Output Feature Class','Taipei_HotSpots','tx','','req'],['Conceptualization of Spatial Relationships','Fixed distance band','sel','Hot Spot 預設 Fixed distance band。'],['Distance Method','Euclidean','sel',''],['Distance Band or Threshold Distance','','num','空白自動算；td08 填 3500。'],['Self Potential Field','','dd',''],['Apply False Discovery Rate (FDR) Correction','','chk','']],
-out:{name:'Taipei_HotSpots',cols:['SOURCE_ID','Join_Count','GiZScore','GiPValue','NNeighbors','Gi_Bin'],nw:[2,3,4,5],rows:[['88','45','4.12','0.00004','31','3'],['301','0','-1.80','0.072','18','-1']]},my:['w8_hot_gp','w8_hot_map','w8td_hot']},
+out:{name:'Taipei_HotSpots',cols:['SOURCE_ID','Join_Count','GiZScore','GiPValue','NNeighbors','Gi_Bin'],nw:[2,3,4,5],rows:[['5','3','3.330','0.0009','125','3'],['90','8','-1.793','0.073','52','-1']]},my:['w8_hot_gp','w8_hot_map','w8td_hot']},
 {id:'sod',w:'W8',n:'Spatial Outlier Detection',where:'搜尋 Spatial Outlier Detection',p:[
 ['Input Features','Traffic_11201','dd','','req'],['Output Features','Traffic_11201_SpatialOutlierDetection','tx','','req'],['Neighborhood Distance','','num',''],['Number of Neighbors','10','num','LOF 用幾個鄰居。'],['Percent of Locations Considered Outliers','','num','直接指定前幾 % 是離群。'],['Local Outlier Factor Sensitivity','Medium','sel','Low／Medium／High。']],
-out:{name:'…_SpatialOutlierDetection',cols:['LOF','OUTLIER','…'],nw:[0,1],rows:[['2.31','1',''],['1.02','0','']]},my:['w8td_outlier']},
+out:{name:'Traffic_11201_SpatialOutlierDetection',cols:['SOURCE_ID','OUTLIER_ID','NTHDIST'],nw:[1,2],rows:[['17','1','530.88'],['1','0','237.18']]},my:['w8td_outlier']},
 {id:'dbs',w:'W8',n:'Density-based Clustering',where:'搜尋 Density-based Clustering',p:[
 ['Input Point Features','飲料點POI_XYTableToPoint_Clip','dd','','req'],['Output Features','飲料點POI_Clip_10_10','tx','<b>名稱帶參數</b>，避免像 TA08 一樣覆蓋。','req'],['Clustering Method','Defined distance (DBSCAN)','sel','DBSCAN／Self-adjusting (HDBSCAN)／Multi-scale (OPTICS)。'],['Minimum Features per Cluster','10','num','核心點門檻。'],['Search Distance','10 Meters','num','DBSCAN：鄰域半徑；OPTICS：最大搜尋距離。'],['Time Field','','dd','時空分群用。'],['Cluster Sensitivity','','num','只有 OPTICS 有，0–100，越高群越多。']],
-out:{name:'飲料點POI_Clip_10_100',cols:['OBJECTID','CLUSTER_ID','COLOR_ID','PROB','OUTLIER'],nw:[1,2],rows:[['1','-1','-1','',''],['2','7','3','','']]},my:['w8_db_10_10','w8_db_10_100','w8_db_30_100','w8_db_30_200','w8_optics','w8td_dbscan','w8td_optics'],err:['CLUSTER_ID = −1 是雜訊。OPTICS 另外產生 Reachability Chart。']},
+out:{name:'飲料點POI_Clip_10_100',cols:['SOURCE_ID','CLUSTER_ID','COLOR_ID'],nw:[1,2],rows:[['1','1','8'],['2','2','3']]},my:['w8_db_10_10','w8_db_10_100','w8_db_30_100','w8_db_30_200','w8_optics','w8td_dbscan','w8td_optics'],err:['CLUSTER_ID = −1 是雜訊。OPTICS 另外產生 Reachability Chart。']},
 {id:'km',w:'W8',n:'Multivariate Clustering',where:'搜尋 Multivariate Clustering',p:[
 ['Input Features','Taipei','dd','','req'],['Output Features','Taipei_MultivariateClustering','tx','','req'],['Analysis Fields','Join_Count','fields','勾選要用的屬性。td08 勾了 F_CNT、H_CNT、M_CNT、P_CNT、Join_Count。','req'],['Clustering Method','K means','sel','K means／K medoids。'],['Initialization Method','Optimized seed locations','sel','也可用 User defined seed locations 或 Random。'],['Number of Clusters','4','num','空白時 ArcGIS 用 pseudo-F 自動選 2–30。'],['Output Table for Evaluating Number of Clusters','','tx','輸出 pseudo-F 隨群數變化的表，幫你選 k。']],
-out:{name:'Taipei_MultivariateClustering',cols:['OBJECTID','Join_Count','CLUSTER_ID','IS_SEED'],nw:[2,3],rows:[['1','3','1','0'],['2','101','4','1']]},my:['w8_km_gp','w8_km_box','w8_km_count','w8td_km10','w8td_km_box','w8td_km_count'],err:['Box-Plots 預設 Standardize values (z-score)，縱軸是標準化值不是原始數量。']},
+out:{name:'Taipei_MultivariateClustering',cols:['SOURCE_ID','Join_Count','CLUSTER_ID','IS_SEED'],nw:[2,3],rows:[['1','7','2','0'],['115','0','1','1']]},my:['w8_km_gp','w8_km_box','w8_km_count','w8td_km10','w8td_km_box','w8td_km_count'],err:['Box-Plots 預設 Standardize values (z-score)，縱軸是標準化值不是原始數量。']},
 // W9
 {id:'rc',w:'W9',n:'Reclassify',where:'搜尋 Reclassify（Spatial Analyst）',p:[
 ['Input raster','tpe_dtm','dd','','req'],['Reclass field','Value','dd',''],['Reclassification','','tbl','每一列 Start／End／New。<b>改完要按 Enter</b>。Classify… 可以自動分級；Unique 一值一列。','req'],['Output raster','Reclass_tpe_1','tx','','req'],['Change missing values to NoData','✓','chk','表格沒涵蓋到的值變 NoData。']],
@@ -1368,7 +1378,7 @@ out:'輸出整數網格。',err:['New 還停在 2 → 高度全部乘 2。']},
 out:'逐格計算的新網格；NoData 參與運算結果還是 NoData。'},
 {id:'r2p',w:'W9',n:'Raster to Point ／ Point to Raster',where:'搜尋 Raster to Point、Point to Raster（Conversion）',p:[
 ['Input raster','RasterC_2','dd','Raster to Point 的輸入。','req'],['Field','Value','dd',''],['Output point features','RasterT_RasterC2','tx','每格一個點，值在 grid_code。','req'],['Value field (Point to Raster)','grid_code','dd','轉回網格時用哪個欄位。'],['Cell assignment type','Most frequent','sel','一格內有多個點時取哪個值：Most frequent／Sum／Mean…'],['Cellsize','40','num','TA09 Lab I 用 40；Lab II 用 30（Landsat 解析度）。']],
-out:{name:'RasterT_RasterC2',cols:['OBJECTID','Shape','pointid','grid_code'],nw:[2,3],rows:[['1','Point','1','23.5']]}},
+out:{name:'RasterT_RasterC2',cols:['OBJECTID','Shape','pointid','grid_code'],nw:[2,3],rows:[['1','Point','1','1036'],['2','Point','2','1029']]}},
 {id:'r2poly',w:'W9',n:'Raster to Polygon ／ Raster Domain',where:'搜尋 Raster to Polygon、Raster Domain（3D Analyst）',p:[
 ['Input raster','RasterT_NDVI1_PointToRaster','dd','Raster to Polygon 需要<b>整數</b>網格；Raster Domain 浮點也行。','req'],['Output polygon features','NDVI_Area','tx','','req'],['Simplify polygons','','chk','Raster to Polygon 才有；TA09 要求取消勾選，邊界保持格子狀。'],['Output Feature Class Type','Polygon','sel','Raster Domain 才有：Polygon 或 Line。']],
 out:{name:'NDVI_Area',cols:['OID','Shape','Shape_Length','Shape_Area'],nw:[3],rows:[['1','Polygon Z','865740','26310600.000001']]},my:['w9_ndvi_domain']},
@@ -1384,7 +1394,7 @@ out:'範圍外是 NoData。'},
 out:'一張完整的 DEM。'},
 {id:'con',w:'W10',n:'Contour',where:'搜尋 Contour（Spatial Analyst → Surface）',p:[
 ['Input raster','TPE_DEM_Clip','dd','','req'],['Output feature class','TPE_Contour','tx','','req'],['Contour interval','100','num','等高距。','req'],['Base contour','0','num','從哪個值開始。'],['Z factor','1','num',''],['Contour type','Contour','sel','Contour 線、Contour polygon、Contour shell…']],
-out:{name:'TPE_Contour',cols:['OBJECTID','Shape','Id','Contour','Shape_Length'],nw:[3],rows:[['1','Polyline','1','100','5321.4']]}},
+out:{name:'Contour_TPE_dem1（依步驟重算）',cols:['OBJECTID','Shape','Contour','Shape_Length'],nw:[2],rows:[['1','Polyline','100','60245.3']]}},
 {id:'hsd',w:'W10',n:'Hillshade',where:'搜尋 Hillshade',p:[
 ['Input raster','TPE_DEM_Clip','dd','','req'],['Output raster','TPE_Hillshade','tx','','req'],['Azimuth','315','num','太陽方位，從正北順時針，315 = 西北。'],['Altitude','45','num','太陽高度角，越低陰影越長。'],['Model shadows','','chk','勾選會計算被山擋住的陰影（值 0）。'],['Z factor','1','num','']],
 out:'0–255 灰階網格。'},
@@ -1548,7 +1558,7 @@ $('#tmList').addEventListener('click',e=>{const b=e.target.closest('button');if(
 
 /* ---------- galleries ---------- */
 const GAL={
-w6:[['w6_idw_p2','<b>TA06 IDW Power 2</b>：右邊 Geoprocessing 看 Power 2、Search radius Variable、Number of points 12。圖例最大到 4.5 億，最小 4,849 萬：在樣本範圍內。'],
+w6:[['w6_idw_p2','<b>TA06 IDW Power 2</b>：右邊 Geoprocessing 看 Power 2、Search radius Variable、Number of points 12。圖例最大約 4.5 億，最小約 4.8 萬（48,493.521）：都在樣本範圍內。'],
 ['w6_idw_p3','<b>IDW Power 3</b>：和上一張比，點周圍的同心圓更小更集中，因為遠處點的權重衰減更快。'],
 ['w6_idw_n24','<b>IDW Number of points 24</b>：每格用更多點平均，表面更平滑、極端值被稀釋。'],
 ['w6_idw_max1000','<b>IDW Maximum distance 1000</b>：1 km 內點不夠時就只用找得到的點，出現邊界清楚的斑塊。'],
@@ -1704,6 +1714,205 @@ box.innerHTML=`<div class="opcrumb"><span>ArcGIS Pro</span> ▸ ${T.where} <a hr
 box.querySelectorAll('.optabs button').forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.k;draw()}));
 box.querySelectorAll('.gp .row').forEach((r,i)=>{if(ps[i][5]==='set'||ps[i][6]==='set')r.classList.add('set');const go=()=>{box.querySelectorAll('.gp .pick').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');const p=ps[i];box.querySelector('.opnote').innerHTML=`<b>${p[0]}</b>${p[4]==='req'?' <span class="add">必填</span>':''}<br>${p[3]||'照預設即可。'}${p[1]&&p[2]!=='chk'?`<br><span style="color:var(--mute);font-size:14px">這次填：${p[1]}</span>`:''}`};r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
 draw()}
+/* ================= Simulator map (your own layers, drawn on canvas) ================= */
+const SMAP=(()=>{
+const G=window.GEO;if(!G)return null;const Q=G.Q,X0=G.X0,Y0=G.Y0;
+const dec={};
+function geom(k){if(dec[k])return dec[k];const l=G.L[k];if(!l)return null;let out;
+ if(l.t==='pt'){const g=l.g,n=g.length/2,a=new Float64Array(g.length);for(let i=0;i<n;i++){a[2*i]=X0+g[2*i]*Q;a[2*i+1]=Y0+g[2*i+1]*Q}out={t:'pt',n,xy:a}}
+ else if(l.t==='pg'||l.t==='ln'){out={t:l.t,f:l.g.map(f=>f.map(r=>{const a=new Float64Array(r.length);let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];a[i]=X0+x*Q;a[i+1]=Y0+y*Q}return a}))};
+  out.bb=out.f.map(f=>{let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;for(const r of f)for(let i=0;i<r.length;i+=2){const x=r[i],y=r[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return[x0,y0,x1,y1]});
+  out.c=out.bb.map(b=>[(b[0]+b[2])/2,(b[1]+b[3])/2])}
+ return dec[k]=out}
+const imgs={};function img(k){const l=G.L[k];if(!imgs[k]){const im=new Image();im.src=l.src;imgs[k]=im}return imgs[k]}
+const vals=(s)=>{if(s.va)return G.L[s.va].a[s.f];if(s.pa)return G.L[s.pa].a[s.f];const l=G.L[s.L];return l&&l.a?l.a[s.f]:null};
+/* ---- palettes */
+const CATP=['#8dd3c7','#fb8072','#80b1d3','#fdb462','#b3de69','#bebada','#fccde5','#ffed6f','#bc80bd','#ccebc5','#d9d9d9','#ffffb3'];
+const CAT=['#e41a1c','#377eb8','#4daf4a','#984ea3','#ff7f00','#c9b400','#a65628','#f781bf','#1b9e77','#66a61e','#e7298a','#7570b3','#d95f02','#17becf','#bcbd22','#8c564b'];
+const LISA={HH:'#d7191c',HL:'#f4a6a6',LH:'#9ecae1',LL:'#2c7bb6','':'#ececec'};
+const LISAL={HH:'High-High Cluster',HL:'High-Low Outlier',LH:'Low-High Outlier',LL:'Low-Low Cluster','':'Not Significant'};
+const GIB={'-3':'#4575b5','-2':'#849eba','-1':'#c0ccbe','0':'#efefe6','1':'#fab984','2':'#ed7551','3':'#d62f27'};
+const GIBL={'-3':'Cold Spot - 99%','-2':'Cold Spot - 95%','-1':'Cold Spot - 90%','0':'Not Significant','1':'Hot Spot - 90%','2':'Hot Spot - 95%','3':'Hot Spot - 99%'};
+const SEQ=['#ffffcc','#c2e699','#78c679','#31a354','#006837'];const SEQR=['#fef0d9','#fdcc8a','#fc8d59','#e34a33','#b30000'];
+function quant(v,n){const a=v.filter(x=>x!=null&&!isNaN(x)).sort((p,q)=>p-q);const b=[a[0]];for(let i=1;i<n;i++)b.push(a[Math.floor(i*a.length/n)]);b.push(a[a.length-1]);return b}
+function styler(s){if(s._f)return s._f;const v=vals(s);let f,leg=null;
+ if(s.cat==='lisa'){f=i=>LISA[v[i]||'']||'#ececec';leg=['HH','HL','LH','LL',''].map(k=>[LISA[k],LISAL[k]+` (${v.filter(x=>(x||'')===k).length})`])}
+ else if(s.cat==='gi'){f=i=>GIB[String(v[i])]||'#efefe6';leg=['3','2','1','0','-1','-2','-3'].filter(k=>v.some(x=>String(x)===k)).map(k=>[GIB[k],GIBL[k]+` (${v.filter(x=>String(x)===k).length})`])}
+ else if(s.cat==='cl'){const ids=[...new Set(v)].filter(x=>x!=null&&x!==-1).sort((a,b)=>a-b);const PAL=s.k==='pg'?CATP:CAT;const m={};ids.forEach((id,j)=>m[id]=PAL[j%PAL.length]);f=i=>v[i]===-1?'#c4c4c4':(m[v[i]]||'#999');leg=ids.slice(0,10).map(id=>[m[id],`${s.cl||'Cluster'} ${id} (${v.filter(x=>x===id).length})`]);if(ids.length>10)leg.push(['transparent',`…共 ${ids.length} 群`]);if(v.includes(-1))leg.push(['#c4c4c4',`-1 雜訊 Noise (${v.filter(x=>x===-1).length})`])}
+ else if(s.cat==='sod'){f=i=>v[i]===1?'#e31a1c':'#7f8c8d';leg=[['#e31a1c',`1 Outlier (${v.filter(x=>x===1).length})`],['#7f8c8d',`0 (${v.filter(x=>x===0).length})`]]}
+ else if(s.cat==='acc'){f=i=>v[i]===1?'#c0392b':'#e67e22';leg=[['#c0392b','A1（死亡）'],['#e67e22','A2（受傷）']]}
+ else if(s.cat==='accd'){f=i=>v[i]===1?'#7a0019':'#0b3c8c';leg=[['#7a0019','A1 的中心'],['#0b3c8c','A2 的中心']]}
+ else if(s.cls){const b=quant(v,5),cols=s.cls==='r'?SEQR:SEQ;f=i=>{const x=v[i];if(x==null)return '#ddd';let j=0;while(j<4&&x>b[j+1])j++;return cols[j]};leg=cols.map((c,j)=>[c,`${fmt(b[j])} – ${fmt(b[j+1])}`])}
+ else{f=()=>s.fill||'#f0e6c8'}
+ s._f=f;s._leg=leg;return f}
+function fmt(x){if(x==null)return '';const a=Math.abs(x);return a>=1e4?Math.round(x).toLocaleString():(Math.round(x*100)/100).toLocaleString()}
+function legendOf(s){if(s.k==='img'){const l=G.L[s.L].leg;if(!l)return '';
+  if(l.type==='ramp')return `<div class="lg-t">${l.title||''}</div><div class="lg-r"><i style="background:linear-gradient(90deg,${l.colors.join(',')})"></i><span>${l.labels[0]}</span><span>${l.labels[1]}</span></div>`;
+  return `${l.title?`<div class="lg-t">${l.title}</div>`:''}${l.colors.map((c,i)=>`<div class="lg-i"><b style="background:${c}"></b>${l.labels[i]}</div>`).join('')}`}
+ if(s.k==='pg'||s.k==='pt'){styler(s);if(s._leg)return `${s.lt?`<div class="lg-t">${s.lt}</div>`:''}${s._leg.map(([c,t])=>`<div class="lg-i"><b style="background:${c}${s.k==='pt'?';border-radius:50%':''}"></b>${t}</div>`).join('')}`;
+  return `<div class="lg-i"><b style="background:${s.fill||s.c||'#f0e6c8'};${s.k==='pt'?'border-radius:50%;':''}border:1px solid ${s.stroke||'#888'}"></b>${s.lt||''}</div>`}
+ if(s.k==='ln')return `<div class="lg-i"><b style="height:2px;background:${s.c||'#8b5a2b'}"></b>${s.lt||''}</div>`;
+ if(s.k==='ring')return `<div class="lg-i"><b style="border:2px solid ${s.c||'#d6127e'};border-radius:50%;background:none"></b>${s.lt||''}</div>`;
+ return ''}
+/* ---- extent */
+function extentOf(spec){if(spec.ext)return spec.ext;let e=[296000,2761300,317400,2789400];const top=(spec.after||[]).concat(spec.before||[]).find(s=>s.k==='img'&&s.fit);if(top){const b=G.L[top.L].b;e=b}return e}
+/* ---- draw */
+function draw(cv,spec,st){const dpr=window.devicePixelRatio||1;const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ const vw=st.view;const sx=x=>(x-vw.cx)*vw.s+W/2,sy=y=>H/2-(y-vw.cy)*vw.s;st.sx=sx;st.sy=sy;st.W=W;st.H=H;
+ c.fillStyle='#e4ebe1';c.fillRect(0,0,W,H);
+ const hits=[];st.hits=hits;
+ const phase=st.phase,t=st.t;
+ const layers=[{k:'base'}].concat(phase==='after'?(spec.after||spec.before||[]):(spec.before||[]));
+ const isNew=s=>phase==='after'&&s.nw;
+ for(const s of layers){const a=isNew(s)?anim(s,t):1;if(a<=0&&s.anim!=='sweep'&&s.anim!=='grow'&&s.anim!=='rings'&&s.anim!=='pop')continue;c.save();
+  if(s.k==='base'){const g=geom('city');c.beginPath();path(c,g.f[0],sx,sy);c.fillStyle='#f6f3ea';c.fill('evenodd');const tg=geom('t');c.strokeStyle='#cfc6b2';c.lineWidth=.8;for(const f of tg.f){c.beginPath();path(c,f,sx,sy);c.stroke()}c.strokeStyle='#8f8a7c';c.lineWidth=1.2;c.beginPath();path(c,g.f[0],sx,sy);c.stroke()}
+  else if(s.k==='img'){const l=G.L[s.L],im=img(s.L);if(!im.complete){im.onload=()=>st.redraw();c.restore();continue}const b=l.b;const x0=sx(b[0]),y0=sy(b[3]),x1=sx(b[2]),y1=sy(b[1]);c.imageSmoothingEnabled=!l.pix;c.globalAlpha=(s.op||1)*(isNew(s)&&s.anim!=='sweep'?a:1);
+   if(isNew(s)&&s.anim==='sweep'){const e=ease(t);c.beginPath();c.rect(x0,y0,(x1-x0)*e,y1-y0);c.clip()}
+   c.drawImage(im,x0,y0,x1-x0,y1-y0)}
+  else if(s.k==='pg'){const g=geom(s.L);const f=styler(s);const op=s.op==null?1:s.op;c.globalAlpha=op*(isNew(s)&&s.anim!=='grow'?a:1);c.lineJoin='round';
+   const sel=st.hi&&s.input;
+   g.f.forEach((ft,i)=>{const fc=f(i);c.beginPath();if(isNew(s)&&s.anim==='grow'){const e=ease(t),cc=g.c[i];path(c,ft,x=>sx(cc[0]+(x-cc[0])*e),y=>sy(cc[1]+(y-cc[1])*e))}else path(c,ft,sx,sy);
+    if(fc!=='none'&&s.fill!=='none'){c.fillStyle=fc;c.fill('evenodd')}
+    if(s.stroke!=='none'){c.strokeStyle=sel?'#00e5ff':(s.stroke||'#8a8170');c.lineWidth=sel?2:(s.w||.5);c.stroke()}
+    if(s.id)hits.push({k:'pg',s,i,bb:g.bb[i]})})}
+  else if(s.k==='pt'){const g=geom(s.L);const f=(s.cat||s.cls)?styler(s):null;const r=s.r||2.2;c.globalAlpha=(s.op||1);let n=g.n;
+   if(isNew(s)&&s.anim==='pop')n=Math.floor(g.n*ease(t));
+   const order=s.cat==='cl'||s.cat==='sod'?[...Array(g.n).keys()].sort((p,q)=>{const v=vals(s);return (v[p]===-1||v[p]===0?0:1)-(v[q]===-1||v[q]===0?0:1)}):null;
+   for(let j=0;j<n;j++){const i=order?order[j]:j;const x=sx(g.xy[2*i]),y=sy(g.xy[2*i+1]);if(x<-5||y<-5||x>W+5||y>H+5)continue;const col=f?f(i):(s.c||'#6a3d9a');const rr=s.star?r:(f&&(vals(s)[i]===-1||(s.cat==='sod'&&vals(s)[i]===0))?r*.6:r);
+    c.beginPath();if(s.star){star(c,x,y,rr)}else c.arc(x,y,rr,0,7);c.fillStyle=col;c.fill();if(s.ring!==false&&(s.star||r>=3)){c.lineWidth=1;c.strokeStyle='#fff';c.stroke()}
+    if(st.hi&&s.input){c.lineWidth=1.5;c.strokeStyle='#00e5ff';c.stroke()}
+    if(s.id)hits.push({k:'pt',s,i,x,y})}
+   if(isNew(s)&&s.anim==='flash'){const e=Math.sin(t*Math.PI);c.globalAlpha=e*.7;c.fillStyle='#00e5ff';for(let i=0;i<g.n;i+=3){c.fillRect(sx(g.xy[2*i])-2,sy(g.xy[2*i+1])-2,4,4)}}}
+  else if(s.k==='ln'){const g=geom(s.L);c.strokeStyle=s.c||'#8b5a2b';c.lineWidth=s.w||.8;c.globalAlpha=isNew(s)?a:1;for(const ft of g.f){c.beginPath();for(const r of ft){for(let i=0;i<r.length;i+=2){const x=sx(r[i]),y=sy(r[i+1]);i?c.lineTo(x,y):c.moveTo(x,y)}}c.stroke()}}
+  else if(s.k==='fish'){const l=G.L[s.L];const b=l.b,cs=l.cell;let ex=b[2];if(isNew(s))ex=b[0]+(b[2]-b[0])*ease(t);c.strokeStyle='#3b6db3';c.lineWidth=cs<1000?.5:1;c.globalAlpha=.8;c.beginPath();for(let x=b[0];x<=ex+1;x+=cs){c.moveTo(sx(x),sy(b[1]));c.lineTo(sx(x),sy(b[3]))}for(let y=b[1];y<=b[3]+1;y+=cs){c.moveTo(sx(b[0]),sy(y));c.lineTo(sx(ex),sy(y))}c.stroke()}
+  else if(s.k==='rect'){const g=geom(s.of);let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;for(let i=0;i<g.n;i++){const x=g.xy[2*i],y=g.xy[2*i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const e=isNew(s)?ease(t):1,cx=(x0+x1)/2,cy=(y0+y1)/2;c.setLineDash([6,4]);c.strokeStyle='#d6127e';c.lineWidth=2;c.strokeRect(sx(cx-(cx-x0)*e),sy(cy+(y1-cy)*e),(x1-x0)*e*vw.s,(y1-y0)*e*vw.s);c.setLineDash([]);
+   if(e>.95){c.fillStyle='#d6127e';c.font='600 12px "Noto Sans TC",sans-serif';c.fillText(`研究範圍 A = ${((x1-x0)*(y1-y0)/1e6).toFixed(1)} km²（預設：包住所有點的矩形）`,sx(x0)+4,sy(y1)-6)}}
+  else if(s.k==='ring'){const ctr=ringCenter(s);const x=sx(ctr[0]),y=sy(ctr[1]);const rs=s.rs||[s.r];const e=isNew(s)?t:1;c.strokeStyle=s.c||'#d6127e';
+   rs.forEach((r,j)=>{const show=isNew(s)?Math.min(1,Math.max(0,e*rs.length-j)):1;if(show<=0)return;const hl=(s.hl||[]).includes(r);c.globalAlpha=hl?1:(rs.length>1?.55:1);c.lineWidth=hl?3:(rs.length>1?1:2.5);c.setLineDash(hl||rs.length===1?[]:[3,3]);c.beginPath();c.arc(x,y,r*vw.s*show,0,7);c.stroke();if(hl&&show>=1){c.fillStyle=s.c||'#d6127e';c.font='700 12px "Noto Sans TC",sans-serif';halo(c,`${r.toLocaleString()} m`,x+r*vw.s*.71+4,y-r*vw.s*.71)}});
+   c.setLineDash([]);c.globalAlpha=1;c.beginPath();c.arc(x,y,4,0,7);c.fillStyle=s.c||'#d6127e';c.fill();if(rs.length===1&&(!isNew(s)||t>.9)){c.font='700 12px "Noto Sans TC",sans-serif';halo(c,`${s.lbl||'鄰居範圍'} ${s.r.toLocaleString()} m`,x+8,y-8)}}
+  else if(s.k==='naha'){const e=isNew(s)?ease(t):1;c.globalAlpha=e;const x=W-26,y=H-30;c.strokeStyle='#d6127e';c.lineWidth=3;c.beginPath();c.moveTo(W*.55,H*.55);c.lineTo(x,y);c.stroke();c.beginPath();c.moveTo(x,y);c.lineTo(x-14,y-3);c.lineTo(x-5,y-13);c.closePath();c.fillStyle='#d6127e';c.fill();
+   c.fillStyle='rgba(255,255,255,.92)';c.fillRect(W*.18,H*.22,W*.64,58);c.strokeStyle='#d6127e';c.lineWidth=1.5;c.strokeRect(W*.18,H*.22,W*.64,58);c.fillStyle='#b3105f';c.font='700 13px "Noto Sans TC",sans-serif';c.fillText('台北市範圍內一個點都沒有',W*.18+10,H*.22+22);c.font='12px "Noto Sans TC",sans-serif';c.fillStyle='#333';c.fillText('TM2 公尺座標被當成經緯度 → 點飛到地圖右下角外面（那霸一帶）',W*.18+10,H*.22+44)}
+  c.restore()}
+ // scale bar
+ const nice=[100,200,500,1000,2000,5000,10000];let L=nice.find(n=>n*vw.s>70)||10000;const px=L*vw.s;c.fillStyle='rgba(255,255,255,.85)';c.fillRect(8,H-26,px+58,18);c.fillStyle='#222';c.fillRect(14,H-15,px/2,4);c.strokeStyle='#222';c.lineWidth=1;c.strokeRect(14,H-15,px,4);c.font='11px sans-serif';c.fillText(L>=1000?`${L/1000} km`:`${L} m`,px+20,H-11)}
+function halo(c,t,x,y){const fs=c.fillStyle;c.lineWidth=3.5;c.strokeStyle='rgba(255,255,255,.95)';c.lineJoin='round';c.strokeText(t,x,y);c.fillStyle=fs;c.fillText(t,x,y)}
+function path(c,f,sx,sy){for(const r of f){for(let i=0;i<r.length;i+=2){const x=sx(r[i]),y=sy(r[i+1]);i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}}
+function star(c,x,y,r){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;i?c.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):c.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}c.closePath()}
+const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+function anim(s,t){return s.anim==='flash'?1:ease(t)}
+function ringCenter(s){if(s.at)return s.at;const g=geom('v');const v=s.va?G.L[s.va].a[s.f]:null;let best=0;if(v){let m=-1e18;v.forEach((x,i)=>{if(x!=null&&x>m){m=x;best=i}})}else{best=g.c.reduce((b,c,i)=>Math.hypot(c[0]-304500,c[1]-2771500)<Math.hypot(g.c[b][0]-304500,g.c[b][1]-2771500)?i:b,0)}return s.at=g.c[best]}
+/* ---- identify */
+function identify(st,mx,my,cv){const hs=st.hits;for(let j=hs.length-1;j>=0;j--){const h=hs[j];if(h.k==='pt'&&Math.hypot(h.x-mx,h.y-my)<6)return h}
+ const X=(mx-st.W/2)/st.view.s+st.view.cx,Y=(st.H/2-my)/st.view.s+st.view.cy;
+ for(let j=hs.length-1;j>=0;j--){const h=hs[j];if(h.k!=='pg')continue;const b=h.bb;if(X<b[0]||X>b[2]||Y<b[1]||Y>b[3])continue;if(pip(geom(h.s.L).f[h.i],X,Y))return h}return null}
+function pip(f,x,y){let ins=false;for(const r of f){for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const xi=r[i],yi=r[i+1],xj=r[j],yj=r[j+1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}}return ins}
+function popupHTML(h){const s=h.s,i=h.i;const rows=[];const l=G.L[s.L];
+ if(s.L==='v'||s.va){rows.push(['里',`${G.L.v.a.TOWNNAME[i]} ${G.L.v.a.VILLNAME[i]}`])}
+ (s.id||[]).forEach(f=>{let src=G.L[s.va||s.pa||s.L];let v=src&&src.a&&src.a[f]?src.a[f][i]:(l.a&&l.a[f]?l.a[f][i]:null);if(f==='COType')v=LISAL[v||''];if(f==='Gi_Bin')v=`${v}（${GIBL[String(v)]}）`;if(v!=null&&v!=='')rows.push([f,typeof v==='number'?fmt(v):v])});
+ return `<b>${s.title||s.L}</b>`+rows.map(r=>`<div><span>${r[0]}</span>${r[1]}</div>`).join('')}
+/* ---- mount */
+function mount(el,spec,opt,keep){const cv=document.createElement('canvas');cv.className='mcv';el.prepend(cv);
+ const st={phase:opt.phase,t:opt.animate?0:1,hi:opt.hi,view:keep.view};
+ const fit=()=>{const e=extentOf(spec);const W=cv.clientWidth||400,H=cv.clientHeight||300;st.view={cx:(e[0]+e[2])/2,cy:(e[1]+e[3])/2,s:Math.min(W/(e[2]-e[0]),H/(e[3]-e[1]))*.94};keep.view=st.view};
+ if(!st.view)fit();st.redraw=()=>draw(cv,spec,st);
+ const ro=new ResizeObserver(()=>st.redraw());ro.observe(cv);
+ if(keep.raf)cancelAnimationFrame(keep.raf);
+ if(opt.animate){const t0=performance.now(),dur=spec.dur||1100;const step=now=>{st.t=Math.min(1,(now-t0)/dur);st.redraw();if(st.t<1)keep.raf=requestAnimationFrame(step)};keep.raf=requestAnimationFrame(step)}else st.redraw();
+ // controls
+ const ctl=el.querySelector('.mctl');if(ctl)ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.dataset.z==='in')st.view.s*=1.5;else if(b.dataset.z==='out')st.view.s/=1.5;else fit();st.redraw()});
+ let drag=null;const pop=el.querySelector('.mpop'),xy=el.closest('.sim')&&el.closest('.sim').querySelector('.w-xy');
+ cv.addEventListener('pointerleave',()=>{st.active=false});cv.addEventListener('pointerdown',e=>{st.active=true;drag={x:e.clientX,y:e.clientY,cx:st.view.cx,cy:st.view.cy,moved:false};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;if(xy){const X=(mx-st.W/2)/st.view.s+st.view.cx,Y=(st.H/2-my)/st.view.s+st.view.cy;xy.textContent=`${Math.round(X).toLocaleString()}, ${Math.round(Y).toLocaleString()} m`}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;st.view.cx=drag.cx-dx/st.view.s;st.view.cy=drag.cy+dy/st.view.s;st.redraw()});
+ cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(d&&!d.moved&&pop){const r=cv.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;const h=identify(st,mx,my,cv);if(h){pop.innerHTML=popupHTML(h)+'<button aria-label="關閉">✕</button>';pop.style.left=Math.min(mx+10,st.W-190)+'px';pop.style.top=Math.max(4,Math.min(my-10,st.H-120))+'px';pop.hidden=false;pop.querySelector('button').onclick=()=>{pop.hidden=true}}else pop.hidden=true}});
+ cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey&&!st.active)return;e.preventDefault();const r=cv.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;const X=(mx-st.W/2)/st.view.s+st.view.cx,Y=(st.H/2-my)/st.view.s+st.view.cy;const k=e.deltaY<0?1.25:1/1.25;st.view.s*=k;st.view.cx=X-(mx-st.W/2)/st.view.s;st.view.cy=Y+(my-st.H/2)/st.view.s;st.redraw()},{passive:false});
+ return st}
+return {mount,legendOf,G}})();
+
+/* ================= Which of your layers each operation shows ================= */
+const MAPSPEC=(()=>{
+const vline={k:'pg',L:'v',fill:'none',stroke:'#b9b09c',w:.4};
+const tline={k:'pg',L:'t',fill:'none',stroke:'#555',w:1.1};
+const P=(L,o={})=>Object.assign({k:'pt',L,id:[]},o);
+const VA=(va,f,o={})=>Object.assign({k:'pg',L:'v',va,f,id:[f],stroke:'#fff',w:.3},o);
+const I=(L,o={})=>Object.assign({k:'img',L},o);
+const N=o=>Object.assign(o,{nw:true});
+const src6='資料：你的 hw06.gdb',src7='資料：你的 hw07.gdb',src7t='資料：你的 hw07td.gdb',src8='資料：你的 hw08.gdb',src8t='資料：你的 hw08td.gdb',src9='資料：你的 hw09.gdb',src6t='資料：你的 hw06td 專案',srcW10='依 td10 步驟用 w10 的 DEM 重算（你的電腦裡沒有 hw10td 專案）';
+const price=P('price',{c:'#5b2a86',r:2.4,id:['總價元','鄉鎮市區'],title:'tpe_price_XYTableToPoint',lt:'tpe_price_XYTableToPoint'});
+const ras=(k,o={})=>({before:[tline,Object.assign({},price,{input:true})],after:[N(I(k,{anim:'sweep'})),tline,Object.assign({},price,{r:1.3,ring:false})],src:src6,...o});
+const listings=P('listings',{c:'#c2185b',r:1.6,id:['price'],title:'listings_XYTableToPoint',lt:'listings（房源點）'});
+const drinks=P('drinks',{c:'#7b3fa0',r:1.8,id:['店名','類型'],title:'飲料點POI_XYTableToPoint_Clip',lt:'飲料店（1,635 間）'});
+const acc=P('acc11201',{cat:'acc',f:'處理別',r:1.6,id:['處理別','肇事地點'],title:'TrafficAccident_11201',lt:'112 年 1 月事故'});
+const accG=Object.assign({},acc,{op:.45});
+const sjC=VA('v_sj','Join_Count',{cls:'r',lt:'Join_Count（每里飲料店數）',title:'Taipei_Village_SpatialJoin'});
+const popC=VA('v_pop','P_CNT',{cls:'g',lt:'P_CNT（人口）',title:'Taipei_POP_ExportFeatures'});
+const ring=(r,o={})=>N(Object.assign({k:'ring',r,va:o.va||'v_sj',f:o.f||'Join_Count'},o));
+const clus=(pa,base,o={})=>({ext:base.L==='drinks'?[298000,2764500,311500,2780500]:[297500,2762500,313500,2785500],before:[Object.assign({},base,{input:true})],after:[N(Object.assign({},base,{pa,f:'CLUSTER_ID',cat:'cl',r:2.6,id:['CLUSTER_ID'],anim:'fade',lt:'CLUSTER_ID'},o))],src:src8});
+const S={
+// ---------- W6
+'xy|① XY Table To Point':{before:[vline],after:[vline,N(Object.assign({},price,{anim:'pop'}))],src:src6,note:'898 筆成交點依 Response_X／Response_Y 一個個長出來'},
+'dis|② Dissolve':{before:[Object.assign({},vline,{fill:'#f3e3bf',stroke:'#b59a62',w:.6,input:true,id:['VILLNAME'],title:'Taipei_village'})],after:[N({k:'pg',L:'t',fill:'#f3e3bf',stroke:'#6b5a33',w:1.6,anim:'fade',id:['TOWNNAME'],title:'Taipei_town',lt:'Taipei_town（12 區）'})],src:src6},
+'idw|Power 2':ras('idw2'),'idw|Power 3':ras('idw3'),'idw|點數 24':ras('idw4'),'idw|最大距離 1000':ras('idw5'),
+'kri|Spherical':ras('kri1'),'kri|Circular':ras('kri2'),'kri|Exponential':ras('kri3'),'kri|Gaussian':ras('kri4'),'kri|Linear':ras('kri5'),'kri|Universal 線性':ras('kri6'),'kri|Universal 二次':ras('kri7'),
+'nn|TA06':ras('nn1'),'spl|Regularized':ras('spl2'),'spl|Tension':ras('spl3'),
+'asl|套用分級':{before:[I('kri1'),tline],after:[N(I('kri1_idwcls',{anim:'fade'})),tline],src:src6,note:'Kriging 換成 IDW Power 2 的分級後，兩張圖顏色可以直接比'},
+'fish|① 建 250 m 格網':{before:[tline,Object.assign({},listings,{input:true})],after:[tline,listings,N({k:'fish',L:'fish250'})],src:src6t},
+'sj|② 250 m 計數':{before:[{k:'fish',L:'fish250'},listings,tline],after:[N(I('grid250',{anim:'fade'})),tline],src:src6t},
+'sj|1500 m 計數':{before:[{k:'fish',L:'fish1500'},listings,tline],after:[N(I('grid1500',{anim:'fade'})),{k:'fish',L:'fish1500'},tline],src:src6t},
+'sj|2500 m 計數':{before:[{k:'fish',L:'fish2500'},listings,tline],after:[N(I('grid2500',{anim:'fade'})),{k:'fish',L:'fish2500'},tline],src:src6t},
+// ---------- W7
+'cf|cnt 欄位填 1':{before:[Object.assign({},acc,{input:true})],after:[N(Object.assign({},acc,{anim:'flash'}))],src:src7t,note:'地圖不會變，變的是屬性表多了 cnt 欄'},
+'mc|Mean Center':{before:[Object.assign({},acc,{input:true})],after:[accG,N(P('mc11201',{star:true,r:13,cat:'accd',f:'處理別_編號',id:['處理別_編號','XCoord','YCoord'],anim:'fade',title:'TrafficAccident_11201_MeanCenter',lt:'Mean Center（依 處理別_編號 分組）'}))],src:src7t},
+'dd|Directional Distribution':{before:[Object.assign({},acc,{input:true})],after:[accG,N({k:'pg',L:'dd11201',fill:'rgba(214,18,126,.08)',stroke:'#d6127e',w:2.5,anim:'grow',id:['XStdDist','YStdDist','Rotation'],title:'Directional Distribution',lt:'標準差橢圓（A1、A2 各一個）'}),P('mc11201',{star:true,r:10,cat:'accd',f:'處理別_編號'})],src:src7t},
+'sd|Standard Distance':{before:[Object.assign({},acc,{input:true})],after:[accG,N({k:'pg',L:'sd11201',fill:'rgba(44,122,201,.08)',stroke:'#2c7ac9',w:2.5,anim:'grow',id:['StdDist','處理別_編號'],title:'Standard Distance',lt:'標準距離圓'}),P('mc11201',{star:true,r:10,cat:'accd',f:'處理別_編號'})],src:src7t},
+'cfe|Central Feature':{before:[Object.assign({},acc,{input:true})],after:[accG,N(P('cf11201',{r:8,c:'#111',anim:'fade',id:['處理別_編號'],title:'Central Feature',lt:'Central Feature（真實存在的那起事故）'}))],src:src7t},
+'ann|TA07 飲料店':{before:[Object.assign({},drinks,{input:true})],after:[drinks,N({k:'rect',of:'drinks'})],src:src7},
+'ann|TA07 報告':{before:[Object.assign({},drinks,{input:true})],after:[drinks,N({k:'rect',of:'drinks'})],src:src7},
+'ann|td07 事故 1 月':{before:[Object.assign({},acc,{input:true})],after:[acc,N({k:'rect',of:'acc11201'})],src:src7t},
+'gg|TA07 飲料店':{before:[Object.assign({},sjC,{input:true})],after:[sjC,ring(2810.5256,{lbl:'預設距離'})],src:src7},
+'gg|td07 人口':{before:[Object.assign({},popC,{input:true})],after:[popC,ring(3500,{va:'v_pop',f:'P_CNT',lbl:'Distance Band'})],src:src7t},
+'isa|TA07 表格':{before:[sjC],after:[sjC,ring(0,{rs:[500,1500,2500,3500,4500,5500,6500,7500,8500,9500],hl:[1500]})],src:src7,dur:2200},
+'isa|TA07 折線圖':{before:[sjC],after:[sjC,ring(0,{rs:[500,1500,2500,3500,4500,5500,6500,7500,8500,9500],hl:[1500]})],src:src7,dur:2200},
+'isa|History 查參數':{before:[sjC],after:[sjC],src:src7},
+'isa|td07 人口':{before:[Object.assign({},popC,{input:true})],after:[popC,ring(0,{va:'v_pop',f:'P_CNT',rs:Array.from({length:30},(_,i)=>1000+i*100),hl:[1200,3500]})],src:src7t,dur:2600},
+'mi|TA07 飲料店':{before:[Object.assign({},sjC,{input:true})],after:[sjC,ring(2810.5256,{lbl:'WARNING 000853 預設距離'})],src:src7},
+'mi|td07 人口':{before:[Object.assign({},popC,{input:true})],after:[popC,ring(3500,{va:'v_pop',f:'P_CNT',lbl:'Distance Band'})],src:src7t},
+'rk|表格':{before:[popC],after:[popC,ring(0,{va:'v_pop',f:'P_CNT',rs:[500,520,540,560,580,600,620,640,660,680],at:[304500,2771500]})],src:src7t,dur:2200,ext:[301500,2769000,307500,2774000]},
+'rk|K Function 圖':{before:[popC],after:[popC,ring(0,{va:'v_pop',f:'P_CNT',rs:[500,520,540,560,580,600,620,640,660,680],at:[304500,2771500]})],src:src7t,dur:2200,ext:[301500,2769000,307500,2774000]},
+// ---------- W8
+'xy|第一次（座標選錯）':{before:[vline],after:[vline,N({k:'naha'})],src:src8},
+'xy|改正後':{before:[vline],after:[vline,N(Object.assign({},drinks,{anim:'pop'}))],src:src8},
+'lisa|TA08 飲料店':{before:[Object.assign({},sjC,{input:true})],after:[N(VA('v_lisa','COType',{cat:'lisa',anim:'fade',id:['COType','LMiZScore','LMiPValue','Join_Count'],title:'Taipei_ClustersOutliers',lt:'COType'}))],src:src8},
+'lisa|TA08 散布圖':{before:[sjC],after:[N(VA('v_lisa','COType',{cat:'lisa',anim:'fade',id:['COType','LMiZScore','Join_Count'],title:'Taipei_ClustersOutliers',lt:'COType'}))],src:src8},
+'lisa|td08 人口':{before:[Object.assign({},popC,{input:true})],after:[N(VA('v_lisa_pop','COType',{cat:'lisa',anim:'fade',id:['COType','LMiZScore','LMiPValue','P_CNT'],title:'Taipei_POP_ClustersOutliers',lt:'COType'}))],src:src8t},
+'hs|TA08 飲料店':{before:[Object.assign({},sjC,{input:true})],after:[N(VA('v_hs','Gi_Bin',{cat:'gi',anim:'fade',id:['Gi_Bin','GiZScore','GiPValue','Join_Count'],title:'Taipei_HotSpots',lt:'Gi_Bin'}))],src:src8},
+'hs|td08 人口':{before:[Object.assign({},popC,{input:true})],after:[N(VA('v_hs_pop','Gi_Bin',{cat:'gi',anim:'fade',id:['Gi_Bin','GiZScore','GiPValue','P_CNT'],title:'Taipei_POP_HotSpots',lt:'Gi_Bin'}))],src:src8t},
+'sod|td08 事故':{before:[Object.assign({},acc,{input:true})],after:[N(Object.assign({},acc,{pa:'sod',f:'OUTLIER_ID',cat:'sod',r:2.2,id:['OUTLIER_ID'],anim:'fade',title:'Traffic_11201_SpatialOutlierDetection',lt:'OUTLIER_ID'}))],src:src8t},
+'dbs|(10, 10)':clus('db10_10',drinks),'dbs|(10, 100)':clus('db10_100',drinks),'dbs|(30, 100)':clus('db30_100',drinks),'dbs|(30, 200)':clus('db30_200',drinks),'dbs|OPTICS (10, 100)':clus('dbopt',drinks),
+'dbs|td08 DBSCAN':Object.assign(clus('dbacc',acc),{src:src8t}),'dbs|td08 OPTICS':Object.assign(clus('dbaccopt',acc),{src:src8t}),
+'km|TA08 4 群':{before:[Object.assign({},sjC,{input:true})],after:[N(VA('v_km','CLUSTER_ID',{cat:'cl',anim:'fade',id:['CLUSTER_ID','Join_Count'],title:'Taipei_MultivariateClustering',lt:'CLUSTER_ID'}))],src:src8},
+'km|td08 10 群':{before:[Object.assign({},popC,{input:true})],after:[N(VA('v_km10','CLUSTER_ID',{cat:'cl',anim:'fade',id:['CLUSTER_ID','P_CNT'],title:'Taipei_POP_MultivariateClustering',lt:'CLUSTER_ID'}))],src:src8t},
+'km|td08 5 群':{before:[Object.assign({},popC,{input:true})],after:[N(VA('v_km5','CLUSTER_ID',{cat:'cl',anim:'fade',id:['CLUSTER_ID','P_CNT'],title:'Taipei_POP_MultivariateClustering2',lt:'CLUSTER_ID'}))],src:src8t},
+// ---------- W9
+'rc|① Reclassify':{before:[I('dtm')],after:[N(I('dtm_rc',{anim:'sweep'}))],src:'資料：w9 的 tpe_dtm.tif（TWD67，已轉成 TWD97 顯示）'},
+'r2p|② 只留 20 m 以上':{before:[I('dtm')],after:[N(I('dtm_gt20',{anim:'sweep'}))],src:'資料：w9 的 tpe_dtm.tif'},
+'r2poly|③ 轉成面':{before:[I('dtm_gt20')],after:[N({k:'pg',L:'noflood',fill:'rgba(56,168,0,.55)',stroke:'#1f6b00',w:1,anim:'fade',title:'Noflood',lt:'不淹水的面（Noflood）'})],src:src9},
+'cf|④ 算剩餘人口':{before:[{k:'pg',L:'noflood_int',fill:'#e8f3dc',stroke:'#6b8f4e',w:.5,input:true}],after:[N({k:'pg',L:'noflood_int',cls:'g',f:'POP_dry2',stroke:'#fff',w:.3,anim:'fade',id:['VILLNAME','POP','POP_dry2'],title:'Noflood_Intersect',lt:'POP_dry2（剩餘人口）'})],src:src9},
+'dis|⑤ 加總':{before:[{k:'pg',L:'noflood_int',cls:'g',f:'POP_dry2',stroke:'#fff',w:.3,input:true}],after:[N({k:'pg',L:'noflood_dis',fill:'rgba(49,163,84,.7)',stroke:'#0b4d1f',w:1.5,anim:'fade',id:['SUM_POP_dry2'],title:'Noflood_Intersect_Dissolve',lt:'合成一筆，SUM_POP_dry2 = 415,478'})],src:src9},
+'cb|① Composite':{before:[],after:[N(I('l8rgb',{anim:'sweep'})),tline],src:'資料：w9 的 Landsat 8 SR B2–B4（2023/12/08）'},
+'rcalc|② NDVI':{before:[I('l8rgb'),tline],after:[N(I('ndvi',{anim:'sweep'})),tline],src:'資料：w9 的 Landsat 8 SR B4、B5'},
+'r2poly|③ Raster Domain':{before:[I('ndvi')],after:[I('ndvi',{op:.45}),N({k:'pg',L:'ndvi_area',fill:'rgba(214,18,126,.28)',stroke:'#d6127e',w:1,anim:'fade',id:['Shape_Area'],title:'NDVI_Area',lt:'Raster Domain 外框'})],src:src9},
+// ---------- W10
+'mos|Mosaic':{before:[],after:[N(I('dem_mos',{anim:'sweep',fit:true}))],src:srcW10},
+'ebm|Clip Raster':{before:[I('dem_mos',{fit:true}),{k:'pg',L:'v',fill:'none',stroke:'#00e5ff',w:.6}],after:[N(I('dem_clip',{anim:'fade'})),vline],src:srcW10},
+'con|Contour':{before:[I('dem_clip')],after:[I('dem_clip'),N({k:'ln',L:'contour',c:'#a0522d',w:1,lt:'每 100 m 一條等高線'})],src:srcW10},
+'hsd|Hillshade':{before:[I('dem_clip')],after:[N(I('hillshade',{anim:'sweep'}))],src:srcW10},
+'slp|Slope':{before:[I('dem_clip')],after:[N(I('slope',{anim:'sweep'}))],src:srcW10},
+'vs|Viewshed':{before:[I('dem_clip'),P('vpts',{c:'#00b3c7',r:1.8,lt:'456 個觀察點（Feature To Point）'})],after:[N(I('viewshed',{anim:'sweep'})),P('vpts',{c:'#004d57',r:1.2,ring:false})],src:srcW10},
+'zs|Zonal Statistics':{before:[I('dem_clip'),vline],after:[N(I('zonal',{anim:'fade'})),VA('v_zonal','MEAN',{fill:'none',stroke:'#777',w:.3,id:['MEAN'],title:'ZonalSt_VILL1'})],src:srcW10}
+};
+return (T,v)=>S[`${T.id}|${v.n}`]||null})();
+
 
 /* ================= ArcGIS click-through simulator ================= */
 const SIM_TABS=['Project','Map','Insert','Analysis','View','Edit','Imagery','Share'];
@@ -1762,10 +1971,11 @@ let tab='Map';for(let i=0;i<=st;i++)if(S[i].k==='tab')tab=S[i].tab;if(at('layer'
 const ctxTab=(past('layer')||at('layer'))&&T.id!=='geoT'?'Feature Layer':null;
 const tabs=SIM_TABS.map(t=>`<span class="st ${t===tab?'on':''} ${cur.k==='tab'&&cur.tab===t?'hl':''}" data-a="${cur.k==='tab'&&cur.tab===t?'next':''}">${t}</span>`).join('')+(ctxTab?`<span class="st ctx ${tab==='Feature Layer'?'on':''} ${cur.k==='tab'&&cur.tab==='Feature Layer'?'hl':''}" data-a="${cur.k==='tab'&&cur.tab==='Feature Layer'?'next':''}">Feature Layer</span>`:'');
 const rib=(SIM_RIB[tab]||[]).map(g=>`<div class="rg">${g[1].map(b=>`<div class="rb ${cur.k==='btn'&&cur.btn===b[1]?'hl':''}" data-a="${cur.k==='btn'&&cur.btn===b[1]?'next':''}"><i>${b[0]}</i>${b[1]}</div>`).join('')}<em>${g[0]}</em></div>`).join('');
-const done=past('run')||at('done');const newLayer=done&&output&&!['sba','sbl','symg','symb','mapcs','nearT','cf','addf','cgeo','aj','editT','geoT','asl'].includes(T.id);
+const done=past('run')||at('done');const MS=(typeof MAPSPEC==='function'&&typeof SMAP!=='undefined'&&SMAP)?MAPSPEC(T,v):null;const useMap=MS&&(!done||MS.after);const newLayer=done&&output&&!['sba','sbl','symg','symb','mapcs','nearT','cf','addf','cgeo','aj','editT','geoT','asl'].includes(T.id);
 const lays=(newLayer?[output]:[]).concat(inputs.length?inputs:(needL?[PH]:[]));
 const lyrHL=(at('layer')||at('ctxlayer'))?1:0;
-const contents=`<div class="ph">Contents <span>▾ ⊓ ✕</span></div><div class="srch">Search ⌕</div><div class="lbl">Drawing Order</div><div class="ly ${at('ctxmap')?'hl':''}" data-a="${at('ctxmap')?'next':''}"><input type="checkbox" checked tabindex="-1"> Map</div>${lays.map((l,i)=>`<div class="ly i1 ${newLayer&&i===0?'newl':''} ${lyrHL&&l===(inputs[0]||PH)?'hl':''} ${past('layer')&&l===(inputs[0]||PH)?'sel':''}" data-a="${lyrHL&&l===(inputs[0]||PH)?'next':''}"><input type="checkbox" checked tabindex="-1"> ${l}${newLayer&&i===0?' <b class="nb">新</b>':''}</div>`).join('')}<div class="ly i1"><input type="checkbox" checked tabindex="-1"> World Topographic Map</div>`;
+let legHTML='',legAt=-1;if(useMap){const pool=done?(MS.after||[]):(MS.before||[]);const top=done?(pool.find(x=>x.nw&&x.k!=='ring'&&x.k!=='rect'&&x.k!=='naha')||pool.find(x=>x.input)):(pool.find(x=>x.input)||pool.find(x=>x.k==='img')||pool.find(x=>x.lt));if(top)legHTML=SMAP.legendOf(top);legAt=done&&newLayer?0:lays.indexOf(inputs[0]||PH);if(legAt<0&&lays.length)legAt=0}
+const contents=`<div class="ph">Contents <span>▾ ⊓ ✕</span></div><div class="srch">Search ⌕</div><div class="lbl">Drawing Order</div><div class="ly ${at('ctxmap')?'hl':''}" data-a="${at('ctxmap')?'next':''}"><input type="checkbox" checked tabindex="-1"> Map</div>${lays.map((l,i)=>`<div class="ly i1 ${newLayer&&i===0?'newl':''} ${lyrHL&&l===(inputs[0]||PH)?'hl':''} ${past('layer')&&l===(inputs[0]||PH)?'sel':''}" data-a="${lyrHL&&l===(inputs[0]||PH)?'next':''}"><input type="checkbox" checked tabindex="-1"> ${l}${newLayer&&i===0?' <b class="nb">新</b>':''}</div>${i===legAt&&legHTML?`<div class="lgd">${legHTML}</div>`:''}`).join('')}${useMap&&legAt<0&&legHTML?`<div class="lgd">${legHTML}</div>`:''}<div class="ly i1"><input type="checkbox" checked tabindex="-1"> World Topographic Map</div>`;
 let menu='';if(at('menu')){menu=`<div class="cmenu cm-${cur.where}">${cur.items.map(it=>`<div class="${it===cur.pick?'hl':''}" data-a="${it===cur.pick?'next':''}">${it}</div>`).join('')}</div>`}
 if(at('ctxlayer')||at('ctxmap')||at('cat'))menu='';
 const showCat=(past('btn')&&ki('cat')>=0&&!past('menu'))||at('cat');
@@ -1777,17 +1987,19 @@ pane=`<div class="gp"><div class="ph">${T.pane||'Geoprocessing'} <span>▾ ⊓ �
 else pane=`<div class="ph">&nbsp;</div><div class="pempty">（窗格還沒打開）</div>`;
 const tblOpen=(past('tbtn')||at('tbtn')||(ki('tbtn')>=0&&st>ki('tbtn')))||(done&&T.out&&typeof T.out==='object');
 let table='';if(tblOpen){if(done&&T.out&&typeof T.out==='object'){table=`<div class="stbl"><div class="ath"><b>${T.out.name}</b><span class="tb">Field: Add · Calculate &nbsp; Selection: Select By Attributes · Zoom To</span></div><div class="scroll"><table><tr>${T.out.cols.map((c,i)=>`<th class="${(T.out.nw||[]).includes(i)?'new':''}">${c}</th>`).join('')}</tr>${T.out.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div></div>`}else{table=`<div class="stbl"><div class="ath"><b>${inputs[0]||'Attribute Table'}</b><span class="tb">Field: <i class="${cur.k==='tbtn'&&cur.btn==='Add'?'hl':''}" data-a="${cur.k==='tbtn'&&cur.btn==='Add'?'next':''}">➕ Add</i> <i class="${cur.k==='tbtn'&&cur.btn==='Calculate'?'hl':''}" data-a="${cur.k==='tbtn'&&cur.btn==='Calculate'?'next':''}">▦ Calculate</i> &nbsp; Selection: Select By Attributes</span></div><div class="scroll"><table><tr><th>OBJECTID</th><th>Shape</th><th class="${cur.k==='tbtn'&&cur.btn==='Calculate Geometry'?'hl':''}" data-a="${cur.k==='tbtn'&&cur.btn==='Calculate Geometry'?'next':''}">${ps.find(p=>/Field Name|Geometry Attributes/.test(p[0]))?.[1]?.toString().split('：')[0]||'欄位'}</th><th>…</th></tr><tr><td>1</td><td>Polygon</td><td>&lt;Null&gt;</td><td></td></tr><tr><td>2</td><td>Polygon</td><td>&lt;Null&gt;</td><td></td></tr></table></div></div>`}}
-const mapImg=done&&v.img?`<button class="mimg" data-img="${v.img}" aria-label="看完整截圖"><img src="img/${v.img}.jpg" alt="${(v.cap||'').replace(/<[^>]+>/g,'')}"></button><span class="mfull">點地圖看完整截圖</span>`:'';
-const mapTxt=done?(v.img?'':`<div class="mlabel">${newLayer?`新圖層 <b>${output}</b> 已加入地圖`:'完成，地圖與屬性表已更新'}</div>`):`<div class="mlabel">${inputs[0]||'地圖'}</div>`;
+const mapCtl=useMap?`<div class="mctl"><button data-z="in" aria-label="放大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-z="home" aria-label="全圖">⌂</button></div>${done&&v.img?`<button class="mshot" data-img="${v.img}">📷 你的截圖</button>`:''}<div class="msrc">${MS.src||''}</div><div class="mpop" hidden></div>${done&&v.r?`<div class="mtoast top">${v.r}</div>`:(!done&&MS.note&&at('run')?`<div class="mtoast top">${MS.note}</div>`:'')}`:'';
+const mapImg=!useMap&&done&&v.img?`<button class="mimg" data-img="${v.img}" aria-label="看完整截圖"><img src="img/${v.img}.jpg" alt="${(v.cap||'').replace(/<[^>]+>/g,'')}"></button><span class="mfull">點地圖看完整截圖</span>`:'';
+const mapTxt=useMap?'':done?(v.img?'':`<div class="mlabel">${newLayer?`新圖層 <b>${output}</b> 已加入地圖`:'完成，地圖與屬性表已更新'}</div>`):`<div class="mlabel">${inputs[0]||'地圖'}</div>`;
 const selFx=done&&['sba','sbl'].includes(T.id)?'<div class="msel"></div>':'';
 const ctxPop=(at('ctxlayer')||at('ctxmap'))?`<div class="cmenu cm-contents"><div class="hl" data-a="next">（按右鍵）</div></div>`:'';
 const tabsV=V.length>1?`<div class="optabs" role="tablist">${V.map((x,i)=>`<button role="tab" aria-selected="${i===k}" data-k="${i}">${x.n}</button>`).join('')}</div>`:'';
 const pct=Math.round(st/(S.length-1)*100);
 box.innerHTML=`${tabsV}<div class="simbar"><div class="simstep"><span class="sn">步驟 ${st+1}／${S.length}</span> ${cur.t}${cur.n?`<div class="snote">${cur.n}</div>`:''}</div><div class="simctl"><button data-c="prev" ${st===0?'disabled':''}>◀ 上一步</button><button data-c="next" class="pri" ${st===S.length-1?'disabled':''}>下一步 ▶</button><button data-c="play">${timer?'⏸ 暫停':'▶ 自動播放'}</button><button data-c="reset">↺ 重來</button><button data-c="end">看結果</button></div><div class="simprog"><i style="width:${pct}%"></i></div></div>
 <div class="scroll"><div class="apro sim"><div class="w-title"><span class="qa">◧ ▣ ⟲ ⟳ ▾</span><span>hw_王晉謙_41302051E ▾</span><span class="cmd">Command Search (Alt+Q) ⌕</span><span class="who">─ ▢ ✕</span></div><div class="w-tabs">${tabs}</div><div class="w-rib">${rib}${at('menu')&&cur.where==='ribbon'?menu:''}</div>
-<div class="sbody"><div class="scont">${contents}${at('menu')&&cur.where==='contents'?menu:''}</div><div class="smap ${selFx?'selon':''}">${mapImg}${mapTxt}${selFx}${done&&v.r?`<div class="mtoast">${v.r}</div>`:''}</div><div class="spane">${pane}${at('menu')&&cur.where==='catalog'?menu:''}</div></div>${table}<div class="w-foot"><span class="${showCat?'on':''}">Catalog</span><span class="${showCat?'':'on'}">Geoprocessing</span><span>History</span></div></div></div>
+<div class="sbody"><div class="scont">${contents}${at('menu')&&cur.where==='contents'?menu:''}</div><div class="smap ${selFx?'selon':''}">${mapCtl}${mapImg}${mapTxt}${useMap?'':selFx}${!useMap&&done&&v.r?`<div class="mtoast">${v.r}</div>`:''}</div><div class="spane">${pane}${at('menu')&&cur.where==='catalog'?menu:''}</div></div>${table}<div class="w-foot"><span class="${showCat?'on':''}">Catalog</span><span class="${showCat?'':'on'}">Geoprocessing</span><span>History</span>${useMap?'<span class="w-xy"></span>':''}</div></div></div>
 <div class="opcrumb">📍 ${T.where} <a href="#tools/${T.id}">這個工具的完整說明</a></div>`;
-box.querySelectorAll('.optabs button').forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.k;st=0;stop();draw()}));
+if(useMap){const keep=box._mk||(box._mk={});const justDone=done&&!box._wasDone;let hi=at('layer')||at('ctxlayer');if(at('param')){const p=ps[cur.i];hi=hi||(p&&SIM_INPUT.test(p[0]))}SMAP.mount(box.querySelector('.smap'),MS,{phase:done?'after':'before',animate:justDone,hi},keep)}box._wasDone=done;
+box.querySelectorAll('.optabs button').forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.k;st=0;stop();box._mk={};box._wasDone=false;draw()}));
 box.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;if(c==='prev')st--;if(c==='next')st++;if(c==='reset'){st=0;stop()}if(c==='end'){st=S.length-1;stop()}if(c==='play'){if(timer)stop();else{timer=setInterval(()=>{st++;if(st>=S.length-1){st=S.length-1;stop()}draw()},1600)}}draw()}));
 box.querySelectorAll('[data-a="next"]').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');const go=e=>{e.stopPropagation();st++;draw()};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
 {const sc=box.querySelector('.scroll'),h=box.querySelector('.sim .hl')||box.querySelector('.smap');if(sc&&h&&sc.scrollWidth>sc.clientWidth+4){const r=h.getBoundingClientRect(),cr=sc.getBoundingClientRect();sc.scrollLeft+=(r.left+r.width/2)-(cr.left+cr.width/2)}}const pr=box.querySelector('.prow'),ph=pr&&pr.querySelector('.hl');if(ph)pr.scrollTop=Math.max(0,ph.offsetTop-pr.offsetTop-60);const im=box.querySelector('.mimg img');if(im){const f=()=>{const r=im.naturalWidth/im.naturalHeight;if(r>1.6&&r<1.9)im.classList.add('crop')};im.complete?f():im.addEventListener('load',f)}}
