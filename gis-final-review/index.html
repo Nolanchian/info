@@ -49,6 +49,37 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .txbox{border:1px solid var(--rule);border-left:4px solid var(--mag);border-radius:10px;background:var(--card);padding:12px 16px;margin:4px 0 16px}
 .txbox h4{margin:10px 0 4px;font-size:15px}.txbox h4:first-child{margin-top:0}.txbox p{margin:0 0 6px}
 .txbox ul{margin:4px 0 0;padding-left:1.2em}.txbox li{margin:5px 0}
+.lsim{border:1px solid #9aa4ad;border-radius:8px;overflow:hidden;background:#f3f3f3;font:13px/1.4 "Segoe UI",system-ui,sans-serif;color:#222;margin:10px 0;user-select:none}
+.ls-title{background:#2b2b2b;color:#fff;padding:5px 10px;font-size:12.5px;display:flex;justify-content:space-between}.ls-title span{opacity:.6}
+.ls-tabs{display:flex;background:#fff;border-bottom:1px solid #ccc;overflow-x:auto}
+.ls-tab{border:0;background:none;padding:6px 12px;font:inherit;cursor:pointer;color:#333;white-space:nowrap}.ls-tab.on{border-bottom:3px solid #1a73c9;font-weight:600;color:#1a73c9}.ls-tab.ctx{color:#b5650a}
+.ls-rib{position:relative;display:flex;gap:4px;background:#fafafa;border-bottom:1px solid #ccc;padding:6px;min-height:58px;overflow-x:auto}
+.ls-b{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:80px;border:1px solid transparent;background:none;font:inherit;font-size:11.5px;padding:4px;cursor:pointer;border-radius:4px}.ls-b:hover{background:#e6f0fa;border-color:#b8d3ee}.ls-ic{font-size:18px;line-height:1}
+.ls-menu{position:absolute;top:58px;z-index:5;background:#fff;border:1px solid #999;box-shadow:0 3px 10px #0003;display:flex;flex-direction:column;min-width:230px}.ls-menu button{border:0;background:none;text-align:left;padding:7px 10px;font:inherit;cursor:pointer}.ls-menu button:hover{background:#e6f0fa}
+.ls-body{display:grid;grid-template-columns:150px 1fr 170px;min-height:330px}
+.ls-cont,.ls-pane{background:#fff;padding:8px;font-size:12px;border-right:1px solid #ddd}.ls-pane{border-right:0;border-left:1px solid #ddd;display:flex;flex-direction:column;gap:8px}
+.ls-li{margin-top:6px;color:#444;line-height:1.7}.ls-pane label{display:flex;flex-direction:column;gap:3px}.ls-pane input,.ls-pane select{font:inherit;padding:3px}
+.ls-go{background:#1a73c9;color:#fff;border:0;border-radius:3px;padding:5px;font:inherit;cursor:pointer}
+.ls-view{background:#7d858c;display:flex;align-items:center;justify-content:center;padding:14px}
+.ls-mapview{width:100%;height:100%;min-height:300px;background:#dfe6dc;position:relative;cursor:pointer}.ls-mapview img{width:100%;height:100%;object-fit:contain}.ls-mapview span{position:absolute;left:8px;top:6px;color:#555}
+.ls-page{position:relative;width:100%;max-width:560px;aspect-ratio:297/210;background:#fff;box-shadow:0 2px 8px #0005;cursor:crosshair}
+.ls-blank{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aaa}
+.ls-el{position:absolute}
+.ls-map{left:4%;top:13%;width:58%;height:80%;border:1px solid #333;background:#e8eee6 center no-repeat;cursor:pointer}.ls-map.sel{outline:2px dashed #1a73c9;outline-offset:2px}.ls-map.act{outline:3px solid #e8a20c}
+.ls-map em{position:absolute;left:4px;top:4px;background:#e8a20c;color:#fff;font-style:normal;font-size:11px;padding:1px 4px}
+.ls-grid{position:absolute;inset:0;background-image:linear-gradient(#0007 1px,transparent 1px),linear-gradient(90deg,#0007 1px,transparent 1px);background-size:25% 25%;border:2px solid #000}
+.ls-ctx{position:absolute;left:40%;top:40%;background:#fff;border:1px solid #888;box-shadow:0 3px 8px #0004;display:flex;flex-direction:column;z-index:4}.ls-ctx button{border:0;background:none;text-align:left;padding:6px 14px;font:inherit;cursor:pointer}.ls-ctx button:hover{background:#e6f0fa}
+.ls-circ{right:4%;top:13%;width:18%;aspect-ratio:1;border-radius:50%;border:1px solid #333;background:#ccc center/cover}
+.ls-north{left:54%;top:15%;font-weight:700;text-align:center;line-height:1;font-size:13px}
+.ls-scale{left:8%;bottom:9%;display:flex;flex-wrap:wrap;width:22%}.ls-scale i{flex:1;height:5px;border:1px solid #000}.ls-scale i:nth-child(odd){background:#000}.ls-scale small{width:100%;font-size:8px;letter-spacing:4px}
+.ls-leg{right:4%;top:48%;width:20%;font-size:8.5px;border:1px solid #999;padding:3px;background:#fff;line-height:1.5}.ls-leg span{display:inline-block;width:10px;height:7px;vertical-align:middle}
+.ls-tt{left:0;right:0;top:2%;text-align:center;font-weight:700;font-size:14px}
+.ls-chart{right:4%;bottom:6%;width:20%;height:18%;border:1px solid #999;display:flex;align-items:flex-end;gap:1px;padding:2px;background:#fff}.ls-chart i{flex:1;background:#6b8fb8}.ls-chart small{position:absolute;top:1px;left:3px;font-size:8px}
+.ls-foot{background:#fff;border-top:1px solid #ccc;padding:9px 12px;font-size:14px}.ls-n{display:inline-block;background:#1a73c9;color:#fff;border-radius:10px;padding:0 8px;font-size:12px;margin-right:4px}
+.ls-msg{color:#b3261e;margin-top:5px;font-size:13px}.ls-ctl{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:12.5px;color:#555}.ls-rs{font:inherit;padding:3px 10px;cursor:pointer}
+.ls-mute{color:#888}
+.lsim.ls-help .ls-hint{outline:3px solid #e8a20c;outline-offset:1px;border-radius:4px;animation:lsp 1.2s infinite}@keyframes lsp{50%{outline-color:#ffd77a}}
+@media(max-width:700px){.ls-body{grid-template-columns:1fr}.ls-cont{display:none}.ls-pane{border-left:0;border-top:1px solid #ddd}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -912,7 +943,7 @@ dialog#lb button{position:absolute;top:6px;right:6px;min-width:44px;min-height:4
 <li>Chart Frame 放的是地圖裡已建立的圖表，改圖表標題要回到 Chart Properties。</li>
 <li>Map Frame 要調整縮放，先按右鍵 Activate，調完 Close Activation。</li>
 </ul>
-</div><div class="exam"><div class="lab">考試可能這樣問</div><ul><li>地圖的四個必要元素？</li><li>Measured Grid 和 Graticule 的差別？</li></ul></div></article><div class="card"><b>一句話總結</b>：Mosaic 拼接（pixel type 一致）、Contour 連等值線、Hillshade 用太陽方位與高度角（315、45）算明暗、Slope 用 3×3 高程變化算陡度（45° = 100%）、Viewshed 算每格被幾個觀察點看見、Zonal Statistics 把網格值依區域彙總；地圖必備標題、指北針、圖例、比例尺。</div>
+</div><div class="exam"><div class="lab">考試可能這樣問</div><ul><li>地圖的四個必要元素？</li><li>Measured Grid 和 Graticule 的差別？</li></ul></div></article><article class="step"><div class="stephead"><span class="stepn">排版模擬</span><h3>逐步點擊：從空白版面到匯出 PDF</h3></div><p>照著下方指示點按鈕，點錯會提示正確位置。勾「顯示提示框」會把下一個要點的地方框起來。步驟依 td10 講義：主地圖、指北針、比例尺、圖例、標題、直方圖、圓形 Hillshade 小地圖、Measured Grid，最後 Share → Export Layout。</p><div id="lsim" class="lsim"></div></article><div class="card"><b>一句話總結</b>：Mosaic 拼接（pixel type 一致）、Contour 連等值線、Hillshade 用太陽方位與高度角（315、45）算明暗、Slope 用 3×3 高程變化算陡度（45° = 100%）、Viewshed 算每格被幾個觀察點看見、Zonal Statistics 把網格值依區域彙總；地圖必備標題、指北針、圖例、比例尺。</div>
 </div></section>
 
 <!-- ================= HW ================= -->
@@ -2368,6 +2399,125 @@ function add(){const m=document.getElementById('tmMain');if(!m||m.querySelector(
 const _tr=toolRender;toolRender=function(id){_tr(id);add()};add();
 function go(id){curEnv=false;history.replaceState(null,'','#tools/'+id);toolRender(id);document.getElementById('tmMain').scrollIntoView({behavior:'smooth',block:'start'})}
 document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('.tlink');if(!b)return;e.preventDefault();go(b.dataset.id)});
+})();
+
+
+/* ================= 地圖排版逐步模擬 ================= */
+(function(){const R=document.getElementById('lsim');if(!R)return;
+const RIB={
+ Insert:[['newlayout','New Layout','▾'],['newmap','New Map',''],['mapframe','Map Frame','▾'],['chartframe','Chart Frame','▾'],['north','North Arrow','▾'],['scale','Scale Bar','▾'],['legend','Legend','▾'],['text','Text','▾'],['grid','Grid','▾']],
+ Share:[['export','Export Layout',''],['exportmap','Export Map',''],['package','Project Package','']],
+ Map:[['m1','Explore',''],['m2','Bookmarks',''],['m3','Add Data','▾']],
+ Analysis:[['a1','Tools',''],['a2','History',''],['a3','Python','▾']],
+ View:[['v1','Catalog Pane',''],['v2','Contents',''],['v3','Reset Panes','▾']],
+ Layout:[['closeact','Close Activation','']]
+};
+const MENU={newlayout:[['a4p','ISO A4 Portrait'],['a4l','ISO A4 Landscape'],['letter','Letter Landscape']],
+ mapframe:[['mf_map','Map — Default Extent（矩形）'],['mf_map1c','Map1 — Circle（圓形）']],
+ chartframe:[['cf1','Distribution of Band_1（直方圖）']],
+ north:[['na1','ArcGIS North 1'],['na2','ArcGIS North 3']],
+ scale:[['sb1','Alternating Scale Bar 1 Metric'],['sb2','Scale Line 1 Metric']],
+ legend:[['lg1','Legend 1']],
+ text:[['tx1','Text（直線文字）'],['tx2','Paragraph']],
+ grid:[['gr2','Black Graticule（經緯度）'],['gr1','Black Measured Grid（公尺）']]};
+const S=[
+ ['tab:Insert','點上方的 <b>Insert</b> 分頁。','版面相關的東西都在 Insert 分頁。'],
+ ['newlayout','點 <b>New Layout</b> 的下拉箭頭。','在 Insert 分頁最左邊。'],
+ ['a4l','選 <b>ISO A4 Landscape</b>（A4 橫式）。','Landscape = 橫式，Portrait = 直式。'],
+ ['mapframe','插入主地圖：點 <b>Map Frame</b>。','地圖框在 Insert 分頁的 Map Frames 群組。'],
+ ['mf_map','選 <b>Map</b>（你做分析的那張地圖，矩形）。','Map1 是之後才要做的圓形小地圖。'],
+ ['page','在版面左側<b>拖出一個框</b>（這裡點一下版面即可）。','點中間的白色紙張。'],
+ ['frame','調整地圖範圍：在<b>地圖框上按右鍵</b>（這裡點地圖框）。','點版面上的地圖。'],
+ ['activate','選 <b>Activate</b>。','Activate 之後才能在框內縮放、平移地圖。'],
+ ['closeact','（已縮放到台北市）上方自動跳到 Layout 分頁，按 <b>Close Activation</b> 結束調整。','不按的話，之後點版面都會在操作地圖。'],
+ ['tab:Insert','回到 <b>Insert</b> 分頁。','指北針、比例尺都在 Insert。'],
+ ['north','點 <b>North Arrow</b>。','在 Map Surrounds 群組。'],
+ ['na1','選一個樣式，例如 <b>ArcGIS North 1</b>。',''],
+ ['page','在地圖右上角<b>點一下放置</b>。',''],
+ ['scale','點 <b>Scale Bar</b>。',''],
+ ['sb1','選 <b>Alternating Scale Bar 1 Metric</b>。','Metric = 公制（公尺、公里）。'],
+ ['page','在地圖下方<b>拖出比例尺</b>。',''],
+ ['legend','點 <b>Legend</b>。',''],
+ ['lg1','選 <b>Legend 1</b>。',''],
+ ['page','在地圖旁邊<b>拖出圖例</b>。','圖例內容跟著 Contents 有勾的圖層；要隱藏的在右側 Element 窗格調。'],
+ ['text','加標題：點 <b>Text</b>。','在 Graphics and Text 群組。'],
+ ['tx1','選 <b>Text</b>。',''],
+ ['page','在版面上方<b>點一下</b>放文字。',''],
+ ['txok','右側 Element 窗格輸入標題後按 <b>套用</b>。',''],
+ ['chartframe','（td10）放直方圖：點 <b>Chart Frame</b>。','要先在地圖裡用 Create Chart → Histogram 建好圖表，這裡才選得到。'],
+ ['cf1','選 <b>Distribution of Band_1</b>。',''],
+ ['page','在版面右下方<b>拖出圖表框</b>。',''],
+ ['newmap','（td10）圓形小地圖要用另一張地圖：點 <b>New Map</b>。','Hillshade 小地圖是第二張地圖 Map1。'],
+ ['mapframe','（已把 HillSha_TPE_1 拖進 Map1）回到 Layout，點 <b>Map Frame</b>。',''],
+ ['mf_map1c','選 <b>Map1</b>，形狀 <b>Circle</b>。',''],
+ ['page','在版面右上方<b>拖出圓形框</b>。',''],
+ ['frame','加座標格線前，先<b>點選主地圖框</b>。','格線是加在「目前選取的地圖框」上。'],
+ ['grid','點 <b>Grid</b>。',''],
+ ['gr1','選 <b>Black Measured Grid</b>（公尺座標格線）。','Graticule 是經緯度格線；TWD97 公尺座標用 Measured Grid。'],
+ ['tab:Share','版面完成，匯出 PDF：點 <b>Share</b> 分頁。','匯出在 Share 分頁，不在 Insert。'],
+ ['export','點 <b>Export Layout</b>。','Export Map 匯出的是地圖畫面，不是版面。'],
+ ['pdf','右側窗格 File Type 選 <b>PDF</b>。',''],
+ ['doexport','確認存到<b>專案資料夾</b>，按 <b>Export</b>。',''],
+];
+let st,el;
+function reset(){st={i:0,tab:'Map',menu:null,layout:false,act:false,pane:null,sel:false,done:false};el={};draw(true)}
+function cur(){return S[st.i]}
+function apply(k){
+ const pend=st.pend;
+ if(k==='a4l')st.layout=true;
+ if(['mf_map','na1','sb1','lg1','tx1','cf1','mf_map1c'].includes(k))st.pend=k;
+ if(k==='page'&&pend){({mf_map:'map',na1:'north',sb1:'scale',lg1:'legend',tx1:'title',cf1:'chart',mf_map1c:'circle'})[pend]&&(el[({mf_map:'map',na1:'north',sb1:'scale',lg1:'legend',tx1:'title',cf1:'chart',mf_map1c:'circle'})[pend]]=1);if(pend==='tx1')st.pane='text';st.pend=null}
+ if(k==='frame')st.sel=true;
+ if(k==='activate'){st.act=true;st.tab='Layout';el.zoom=1}
+ if(k==='closeact'){st.act=false;st.sel=false}
+ if(k==='txok'){st.pane=null;el.titletxt=(R.querySelector('#lsTxt')||{}).value||'台北市各里平均高程'}
+ if(k==='gr1'){el.grid=1;st.sel=false}
+ if(k==='export')st.pane='export';
+ if(k==='doexport'){st.pane=null;st.done=true}
+ if(k.startsWith('tab:'))st.tab=k.slice(4);
+ if(MENU[k])st.menu=k;else st.menu=null;
+ if(k==='frame')st.ctx=(cur()[0]==='frame'&&S[st.i+1]&&S[st.i+1][0]==='activate');else st.ctx=false;
+}
+function click(k,e){
+ if(st.done)return;
+ const c=cur();
+ if(k===c[0]){apply(k);st.i++;st.msg=null;if(st.i>=S.length)st.done=true;draw()}
+ else{st.msg=c[2]||'不是這個，看一下上面的指示。';if(MENU[k]||k.startsWith('tab:')){if(k.startsWith('tab:'))st.tab=k.slice(4);st.menu=MENU[k]?k:null}draw()}
+}
+function btn(k,l,ar){const hint=cur()&&cur()[0]===k&&R.classList.contains('ls-help')?' ls-hint':'';return `<button class="ls-b${hint}" data-k="${k}"><span class="ls-ic">${ICON[k]||'▢'}</span><span>${l}${ar?' ▾':''}</span></button>`}
+const ICON={newlayout:'🗎',newmap:'🗺',mapframe:'▭',chartframe:'📊',north:'⬆',scale:'📏',legend:'☰',text:'A',grid:'▦',export:'⇪',exportmap:'⇪',package:'📦',closeact:'✖'};
+function draw(){
+ const c=cur();
+ const tabs=['Project','Map','Insert','Analysis','View','Share'].concat(st.layout?['Layout']:[]);
+ let h=`<div class="ls-title">ArcGIS Pro — ${st.layout?'Layout':'Map'}<span>模擬</span></div><div class="ls-tabs">${tabs.map(t=>`<button class="ls-tab${st.tab===t?' on':''}${R.classList.contains('ls-help')&&cur()&&cur()[0]==='tab:'+t?' ls-hint':''}${t==='Layout'?' ctx':''}" data-k="tab:${t}">${t}</button>`).join('')}</div>`;
+ const rb=RIB[st.tab]||[];
+ h+=`<div class="ls-rib">${rb.length?rb.map(b=>btn(...b)).join(''):'<span class="ls-mute">（這個分頁沒有排版要用的按鈕）</span>'}${st.menu?`<div class="ls-menu" style="left:${Math.max(0,rb.findIndex(b=>b[0]===st.menu))*86}px">${MENU[st.menu].map(([k,l])=>`<button data-k="${k}"${R.classList.contains('ls-help')&&cur()&&cur()[0]===k?' class="ls-hint"':''}>${l}</button>`).join('')}</div>`:''}</div>`;
+ h+=`<div class="ls-body"><div class="ls-cont"><b>Contents</b><div class="ls-li">${st.layout?['Layout'].concat([['map','Map Frame'],['circle','Map Frame 1'],['north','North Arrow'],['scale','Scale Bar'],['legend','Legend'],['title','Text'],['chart','Chart Frame']].filter(x=>el[x[0]]).map(x=>'&nbsp;└ '+x[1])).join('<br>'):'Map<br>&nbsp;└ ZonalSt_VILL1<br>&nbsp;└ TPE_Village'}</div></div>`;
+ h+=`<div class="ls-view">`;
+ if(!st.layout)h+=`<div class="ls-mapview" data-k="page"><img src="map/zonal.png" alt=""><span>（地圖檢視）</span></div>`;
+ else{h+=`<div class="ls-page" data-k="page">`;
+  if(el.map)h+=`<div class="ls-el ls-map${st.sel?' sel':''}${st.act?' act':''}" data-k="frame" style="background-image:url(map/zonal.png);background-size:${el.zoom?'95%':'60%'}">${el.grid?'<div class="ls-grid"></div>':''}${st.act?'<em>Activated：可縮放平移</em>':''}${st.ctx?'<div class="ls-ctx"><button data-k="activate">Activate</button><button data-k="x1">Properties…</button><button data-k="x2">Remove</button></div>':''}</div>`;
+  if(el.circle)h+=`<div class="ls-el ls-circ" style="background-image:url(map/hillshade.png)"></div>`;
+  if(el.north)h+=`<div class="ls-el ls-north">▲<br>N</div>`;
+  if(el.scale)h+=`<div class="ls-el ls-scale"><i></i><i></i><i></i><i></i><small>0 1 2 4 km</small></div>`;
+  if(el.legend)h+=`<div class="ls-el ls-leg"><b>Legend</b><br>ZonalSt_VILL1<br><span style="background:#fff;border:1px solid #888"></span> 高<br><span style="background:#222"></span> 低</div>`;
+  if(el.title)h+=`<div class="ls-el ls-tt">${el.titletxt||'Text'}</div>`;
+  if(el.chart)h+=`<div class="ls-el ls-chart"><i style="height:90%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:18%"></i><i style="height:10%"></i><i style="height:6%"></i><small>DEM</small></div>`;
+  if(!el.map)h+=`<span class="ls-blank">空白的 A4 橫式版面</span>`;
+  h+=`</div>`}
+ h+=`</div><div class="ls-pane">`;
+ if(st.pane==='text')h+=`<b>Element</b><label>Text<input id="lsTxt" value="台北市各里平均高程"></label><button class="ls-go" data-k="txok">套用</button>`;
+ else if(st.pane==='export')h+=`<b>Export Layout</b><label>File Type<select id="lsFt"><option>PNG</option><option>JPEG</option><option value="pdf">PDF</option><option>SVG</option></select></label><label>Name<input value="D:\\GIS_final\\final\\Layout.pdf" readonly></label><button class="ls-go" data-k="doexport">Export</button>`;
+ else h+=`<b>${st.layout?'Element':'Geoprocessing'}</b><p class="ls-mute">${st.sel?'Map Frame 已選取':'—'}</p>`;
+ h+=`</div></div>`;
+ h+=`<div class="ls-foot">${st.done?`<b>✓ 完成！</b> 版面已匯出成 PDF。記得 PDF 要在專案資料夾裡，交件時一起壓縮。`:`<span class="ls-n">${st.i+1}／${S.length}</span> ${c[1]}`}${st.msg?`<div class="ls-msg">✗ ${st.msg}</div>`:''}<div class="ls-ctl"><label><input type="checkbox" id="lsHelp"${R.classList.contains('ls-help')?' checked':''}> 顯示提示框</label><button data-k="reset" class="ls-rs">重新開始</button></div></div>`;
+ R.innerHTML=h;
+ const ft=R.querySelector('#lsFt');if(ft)ft.onchange=()=>{if(ft.value==='pdf')click('pdf')};
+ const hp=R.querySelector('#lsHelp');if(hp)hp.onchange=()=>{R.classList.toggle('ls-help',hp.checked);draw()};
+}
+R.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.tagName==='SELECT')return;const k=b.dataset.k;if(k==='reset')return reset();e.stopPropagation();
+ let kk=k;if(kk==='frame'&&cur()&&cur()[0]==='page')kk='page';click(kk,e)});
+reset();
 })();
 
 
