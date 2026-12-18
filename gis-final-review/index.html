@@ -53,9 +53,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .ls-title{background:#2b2b2b;color:#fff;padding:5px 10px;font-size:12.5px;display:flex;justify-content:space-between}.ls-title span{opacity:.6}
 .ls-tabs{display:flex;background:#fff;border-bottom:1px solid #ccc;overflow-x:auto}
 .ls-tab{border:0;background:none;padding:6px 12px;font:inherit;cursor:pointer;color:#333;white-space:nowrap}.ls-tab.on{border-bottom:3px solid #1a73c9;font-weight:600;color:#1a73c9}.ls-tab.ctx{color:#b5650a}
-.ls-rib{position:relative;display:flex;gap:4px;background:#fafafa;border-bottom:1px solid #ccc;padding:6px;min-height:58px;overflow-x:auto}
+.ls-ribwrap{position:relative}.ls-rib{display:flex;gap:4px;background:#fafafa;border-bottom:1px solid #ccc;padding:6px;min-height:58px;overflow-x:auto}
 .ls-b{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:80px;border:1px solid transparent;background:none;font:inherit;font-size:11.5px;padding:4px;cursor:pointer;border-radius:4px}.ls-b:hover{background:#e6f0fa;border-color:#b8d3ee}.ls-ic{font-size:18px;line-height:1}
-.ls-menu{position:absolute;top:58px;z-index:5;background:#fff;border:1px solid #999;box-shadow:0 3px 10px #0003;display:flex;flex-direction:column;min-width:230px}.ls-menu button{border:0;background:none;text-align:left;padding:7px 10px;font:inherit;cursor:pointer}.ls-menu button:hover{background:#e6f0fa}
+.ls-menu{position:absolute;top:100%;margin-top:-2px;z-index:20;background:#fff;border:1px solid #999;box-shadow:0 3px 10px #0003;display:flex;flex-direction:column;min-width:230px}.ls-menu button{border:0;background:none;text-align:left;padding:7px 10px;font:inherit;cursor:pointer}.ls-menu button:hover{background:#e6f0fa}
 .ls-body{display:grid;grid-template-columns:150px 1fr 170px;min-height:330px}
 .ls-cont,.ls-pane{background:#fff;padding:8px;font-size:12px;border-right:1px solid #ddd}.ls-pane{border-right:0;border-left:1px solid #ddd;display:flex;flex-direction:column;gap:8px}
 .ls-li{margin-top:6px;color:#444;line-height:1.7}.ls-pane label{display:flex;flex-direction:column;gap:3px}.ls-pane input,.ls-pane select{font:inherit;padding:3px}
@@ -2491,7 +2491,7 @@ function draw(){
  const tabs=['Project','Map','Insert','Analysis','View','Share'].concat(st.layout?['Layout']:[]);
  let h=`<div class="ls-title">ArcGIS Pro — ${st.layout?'Layout':'Map'}<span>模擬</span></div><div class="ls-tabs">${tabs.map(t=>`<button class="ls-tab${st.tab===t?' on':''}${R.classList.contains('ls-help')&&cur()&&cur()[0]==='tab:'+t?' ls-hint':''}${t==='Layout'?' ctx':''}" data-k="tab:${t}">${t}</button>`).join('')}</div>`;
  const rb=RIB[st.tab]||[];
- h+=`<div class="ls-rib">${rb.length?rb.map(b=>btn(...b)).join(''):'<span class="ls-mute">（這個分頁沒有排版要用的按鈕）</span>'}${st.menu?`<div class="ls-menu" style="left:${Math.max(0,rb.findIndex(b=>b[0]===st.menu))*86}px">${MENU[st.menu].map(([k,l])=>`<button data-k="${k}"${R.classList.contains('ls-help')&&cur()&&cur()[0]===k?' class="ls-hint"':''}>${l}</button>`).join('')}</div>`:''}</div>`;
+ h+=`<div class="ls-ribwrap"><div class="ls-rib">${rb.length?rb.map(b=>btn(...b)).join(''):'<span class="ls-mute">（這個分頁沒有排版要用的按鈕）</span>'}</div>${st.menu?`<div class="ls-menu">${MENU[st.menu].map(([k,l])=>`<button data-k="${k}"${R.classList.contains('ls-help')&&cur()&&cur()[0]===k?' class="ls-hint"':''}>${l}</button>`).join('')}</div>`:''}</div>`;
  h+=`<div class="ls-body"><div class="ls-cont"><b>Contents</b><div class="ls-li">${st.layout?['Layout'].concat([['map','Map Frame'],['circle','Map Frame 1'],['north','North Arrow'],['scale','Scale Bar'],['legend','Legend'],['title','Text'],['chart','Chart Frame']].filter(x=>el[x[0]]).map(x=>'&nbsp;└ '+x[1])).join('<br>'):'Map<br>&nbsp;└ ZonalSt_VILL1<br>&nbsp;└ TPE_Village'}</div></div>`;
  h+=`<div class="ls-view">`;
  if(!st.layout)h+=`<div class="ls-mapview" data-k="page"><img src="map/zonal.png" alt=""><span>（地圖檢視）</span></div>`;
@@ -2512,6 +2512,7 @@ function draw(){
  h+=`</div></div>`;
  h+=`<div class="ls-foot">${st.done?`<b>✓ 完成！</b> 版面已匯出成 PDF。記得 PDF 要在專案資料夾裡，交件時一起壓縮。`:`<span class="ls-n">${st.i+1}／${S.length}</span> ${c[1]}`}${st.msg?`<div class="ls-msg">✗ ${st.msg}</div>`:''}<div class="ls-ctl"><label><input type="checkbox" id="lsHelp"${R.classList.contains('ls-help')?' checked':''}> 顯示提示框</label><button data-k="reset" class="ls-rs">重新開始</button></div></div>`;
  R.innerHTML=h;
+ const mn=R.querySelector('.ls-menu');if(mn){const bt=R.querySelector('.ls-rib [data-k="'+st.menu+'"]'),rbx=R.querySelector('.ls-rib');if(bt){let x=bt.offsetLeft-rbx.scrollLeft;x=Math.min(x,R.clientWidth-mn.offsetWidth-6);mn.style.left=Math.max(0,x)+'px'}}
  const ft=R.querySelector('#lsFt');if(ft)ft.onchange=()=>{if(ft.value==='pdf')click('pdf')};
  const hp=R.querySelector('#lsHelp');if(hp)hp.onchange=()=>{R.classList.toggle('ls-help',hp.checked);draw()};
 }
