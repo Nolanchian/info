@@ -80,6 +80,18 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace
 .ls-mute{color:#888}
 .lsim.ls-help .ls-hint{outline:3px solid #e8a20c;outline-offset:1px;border-radius:4px;animation:lsp 1.2s infinite}@keyframes lsp{50%{outline-color:#ffd77a}}
 @media(max-width:700px){.ls-body{grid-template-columns:1fr}.ls-cont{display:none}.ls-pane{border-left:0;border-top:1px solid #ddd}}
+.lsim{display:flex;flex-direction:column;height:min(680px,calc(100vh - 150px));min-height:420px;scroll-margin-top:140px}
+.ls-title,.ls-tabs,.ls-ribwrap,.ls-foot{flex:0 0 auto}
+.ls-body{flex:1 1 auto;min-height:0}
+.ls-cont,.ls-pane{overflow:auto}
+.ls-view{min-height:0;overflow:hidden;padding:10px}
+.ls-mapview{min-height:0;height:100%}
+.ls-mapview img{position:absolute;inset:0}
+.ls-page{height:100%;width:auto;max-width:100%;max-height:100%;aspect-ratio:297/210}
+.ls-rib{min-height:0;padding:4px 6px}.ls-b{min-width:74px;padding:3px}
+.ls-foot{padding:7px 12px}
+@media(max-width:700px){.lsim{height:calc(100vh - 120px)}.ls-body{grid-template-columns:1fr;grid-template-rows:1fr auto}.ls-pane{max-height:120px}.ls-page{height:auto;width:100%}}
+#w10 > .wrap{padding-bottom:20vh}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2516,8 +2528,10 @@ function draw(){
  const ft=R.querySelector('#lsFt');if(ft)ft.onchange=()=>{if(ft.value==='pdf')click('pdf')};
  const hp=R.querySelector('#lsHelp');if(hp)hp.onchange=()=>{R.classList.toggle('ls-help',hp.checked);draw()};
 }
-R.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.tagName==='SELECT')return;const k=b.dataset.k;if(k==='reset')return reset();e.stopPropagation();
+R.addEventListener('click',e=>{fit();const rr=R.getBoundingClientRect();const nb=(document.querySelector('nav.tabs')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom;if(rr.top<nb-2||rr.bottom>innerHeight+2){const nh2=(document.querySelector('nav.tabs')||{offsetHeight:0}).offsetHeight;scrollTo({top:R.getBoundingClientRect().top+scrollY-nh2-8,behavior:'smooth'})}const b=e.target.closest('[data-k]');if(!b||b.tagName==='SELECT')return;const k=b.dataset.k;if(k==='reset')return reset();e.stopPropagation();
  let kk=k;if(kk==='frame'&&cur()&&cur()[0]==='page')kk='page';click(kk,e)});
+function fit(){const nav=document.querySelector('nav.tabs');const nh=nav?nav.getBoundingClientRect().height:0;const h=Math.max(380,Math.min(720,innerHeight-nh-24));R.style.height=h+'px';R.style.scrollMarginTop='8px'}
+addEventListener('resize',fit);fit();
 reset();
 })();
 
